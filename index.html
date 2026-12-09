@@ -336,6 +336,7 @@
         .test-actions {
             display: flex;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .student-name-input {
@@ -411,10 +412,6 @@
             font-weight: 600;
         }
 
-        .teacher-results {
-            margin-top: 20px;
-        }
-
         .result-card {
             background-color: var(--bg-primary);
             border-radius: 8px;
@@ -474,6 +471,12 @@
             margin-bottom: 20px;
             text-align: center;
             font-weight: 500;
+        }
+
+        .password-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
         }
 
         @media (max-width: 768px) {
@@ -571,12 +574,10 @@
             setupThemeButtons();
             setupNavigation();
             
-            const path = window.location.pathname;
-            const match = path.match(/\/([a-z0-9]{16})$/);
+            const hash = window.location.hash.substring(1);
             
-            if (match) {
-                const testId = match[1];
-                loadTestForStudent(testId);
+            if (hash && hash.length === 16) {
+                loadTestForStudent(hash);
             } else {
                 loadTestsList();
                 loadResultsList();
@@ -857,16 +858,15 @@
                 id: uniqueId,
                 title: title,
                 questions: validQuestions,
-                createdAt: new Date().toISOString(),
-                createdBy: 'teacher'
+                createdAt: new Date().toISOString()
             };
             
             const tests = JSON.parse(localStorage.getItem('tests') || '[]');
             tests.push(test);
             localStorage.setItem('tests', JSON.stringify(tests));
             
-            const baseUrl = window.location.origin + window.location.pathname;
-            const testUrl = baseUrl + '/' + uniqueId;
+            const baseUrl = window.location.href.split('#')[0];
+            const testUrl = baseUrl + '#' + uniqueId;
             
             const linkContainer = document.getElementById('testLinkContainer');
             linkContainer.style.display = 'block';
@@ -920,8 +920,8 @@
                 const actions = document.createElement('div');
                 actions.className = 'test-actions';
                 
-                const baseUrl = window.location.origin + window.location.pathname;
-                const testUrl = baseUrl + '/' + test.id;
+                const baseUrl = window.location.href.split('#')[0];
+                const testUrl = baseUrl + '#' + test.id;
                 
                 const linkBtn = document.createElement('button');
                 linkBtn.className = 'btn btn-primary';
@@ -1260,7 +1260,7 @@
             }
             
             html += `
-                    <button class="btn btn-primary" onclick="location.reload()" style="margin-top: 30px;">Повернутися на головну</button>
+                    <button class="btn btn-primary" onclick="location.href = location.href.split('#')[0]" style="margin-top: 30px;">Повернутися на головну</button>
                 </div>
             `;
             
