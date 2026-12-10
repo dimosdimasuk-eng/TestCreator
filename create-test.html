@@ -37,7 +37,7 @@
     .option-row input[type="text"] { border: none; padding: 4px 6px; }
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
     
-    /* Блок налаштувань, який завжди видно */
+    /* Налаштування завжди видимі */
     .settings-section {
       margin-top: 20px;
       padding: 16px;
@@ -71,6 +71,7 @@
       </div>
 
       <div id="questionsBuilderContainer"></div>
+
       <div class="settings-section">
         <div class="settings-title">Налаштування тесту</div>
         <div class="settings-row">
@@ -80,14 +81,14 @@
           </label>
           <label class="checkbox-label">
             <input type="checkbox" id="settingKeylogger" checked>
-            кейлогер
+            Кейлогер (детекція F11, Esc, втрата фокусу)
           </label>
         </div>
       </div>
 
       <div class="actions-row">
         <button type="button" id="addQuestionBtn">Додати питання</button>
-        <button type="button" class="primary" id="saveTestBtn">Зберегти тест</button>
+        <button type="button" class="primary" id="saveTestBtn">Створити тест</button>
       </div>
     </div>
   </main>
