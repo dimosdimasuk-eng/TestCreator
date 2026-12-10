@@ -129,3 +129,21 @@
             <button class="btn btn-primary" onclick="addQuestion()">Додати питання</button>
             <button class="btn btn-success" onclick="saveTest()">Зберегти тест та згенерувати посилання</button>
         </div>
+    </div>
+    
+    <script>
+        function addQuestion() {
+            alert('Функція додавання питання');
+        }
+        
+        function saveTest() {
+            const testName = document.getElementById('testName').value;
+            if (!testName.trim()) {
+                alert('Будь ласка, введіть назву тесту');
+                return;
+            }
+            alert('Тест збережено!');
+        }
+    </script>
+</body>
+</html>
