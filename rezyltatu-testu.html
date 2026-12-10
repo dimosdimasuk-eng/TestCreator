@@ -220,7 +220,7 @@
 
         const bigScore = document.createElement('div');
         bigScore.className = 'big-score';
-        bigScore.textContent = `${res.score}/${res.total} (${res.percentage}%)`;
+        bigScore.textContent = `${res.score}/${res.total}`;
         card.appendChild(bigScore);
 
         const details = document.createElement('div');
@@ -243,7 +243,6 @@
         } else {
           let rows = '';
           res.violations.forEach(v => {
-            // Виводимо номер питання, якщо він є
             const qLabel = v.questionNumber ? `Питання ${v.questionNumber}` : 'Невідомо';
             rows += `<tr><td>${formatTimeShort(v.timestamp)}</td><td>${qLabel}</td><td>${v.reason}</td></tr>`;
           });
