@@ -243,9 +243,11 @@
         } else {
           let rows = '';
           res.violations.forEach(v => {
-            rows += `<tr><td>${formatTimeShort(v.timestamp)}</td><td>${v.reason}</td></tr>`;
+            // Виводимо номер питання, якщо він є
+            const qLabel = v.questionNumber ? `Питання ${v.questionNumber}` : 'Невідомо';
+            rows += `<tr><td>${formatTimeShort(v.timestamp)}</td><td>${qLabel}</td><td>${v.reason}</td></tr>`;
           });
-          details.innerHTML += `<table><thead><tr><th>Час</th><th>Подія</th></tr></thead><tbody>${rows}</tbody></table>`;
+          details.innerHTML += `<table><thead><tr><th>Час</th><th>Питання</th><th>Подія</th></tr></thead><tbody>${rows}</tbody></table>`;
         }
 
         details.innerHTML += `<div class="sub-heading">Журнал натиснутих клавіш</div>`;
