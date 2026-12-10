@@ -1,150 +1,896 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Список тестів</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            padding: 20px;
-        }
-        
-        .header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-radius: 8px;
-        }
-        
-        .header h1 {
-            margin-bottom: 15px;
-        }
-        
-        .nav {
-            display: flex;
-            gap: 15px;
-        }
-        
-        .nav a {
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            background-color: rgba(255,255,255,0.2);
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
-        
-        .nav a:hover {
-            background-color: rgba(255,255,255,0.3);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .test-list {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .test-item {
-            border: 1px solid #ddd;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .test-info h3 {
-            margin-bottom: 10px;
-            color: #2c3e50;
-        }
-        
-        .test-info p {
-            color: #666;
-            font-size: 14px;
-        }
-        
-        .start-test-btn {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s;
-        }
-        
-        .start-test-btn:hover {
-            background-color: #2980b9;
-        }
-        
-        .student-input {
-            margin-top: 15px;
-        }
-        
-        .student-input input {
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            width: 300px;
-            font-size: 14px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список тестів</title>
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-alt: #eef2ec;
+      --border: #cfd8cc;
+      --text: #1c241b;
+      --text-muted: #556353;
+      --accent: #2c6e3f;
+      --accent-hover: #215430;
+      --accent-text: #ffffff;
+      --danger: #b42318;
+      --warning-bg: #fef3f2;
+      --warning-border: #fecdca;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body.exam-lock {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    .topbar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { font-size: 18px; font-weight: 700; }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    button:hover, .btn:hover { background-color: var(--surface-alt); }
+
+    button.primary, .btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    button.primary:hover, .btn.primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.danger { color: var(--danger); }
+
+    button.danger:hover {
+      background-color: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 17px; font-weight: 600; }
+
+    .test-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .test-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .test-info { flex: 1; min-width: 260px; }
+
+    .test-meta { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      background-color: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .link-text { word-break: break-all; }
+
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .form-group { margin-bottom: 16px; }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      border-radius: 4px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .student-question {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .student-question:last-of-type { border-bottom: none; }
+
+    .student-q-title { font-weight: 600; margin-bottom: 8px; font-size: 16px; }
+
+    .student-q-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+
+    .student-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background-color: var(--surface);
+    }
+
+    .student-option:hover { background-color: var(--surface-alt); }
+
+    .student-option input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    .fs-prompt-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .fs-prompt-overlay.active { display: flex; }
+
+    .fs-prompt-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .fs-prompt-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; }
+
+    .empty-state { color: var(--text-muted); font-size: 14px; padding: 16px 0; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Конструктор тестів</h1>
-            <div class="nav">
-                <a href="create-test.html">Конструктор</a>
-                <a href="cnusok-testiv.html">Список тестів</a>
-                <a href="rezyltatu-testu.html">Результати тесту</a>
-            </div>
-        </div>
-        
-        <div class="test-list">
-            <h2>Список тестів</h2>
-            
-            <div class="test-item">
-                <div class="test-info">
-                    <h3>Тест</h3>
-                    <p>Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі.</p>
-                    <div class="student-input">
-                        <input type="text" placeholder="Ім'я та прізвище учня" id="studentName">
-                    </div>
-                </div>
-                <a href="#" class="start-test-btn" onclick="startTest()">Розпочати тестування</a>
-            </div>
-        </div>
+  <header class="topbar">
+    <div class="brand">Конструктор тестів</div>
+    <nav class="nav-links" id="mainNav">
+      <a href="create-test.html" class="nav-link">Конструктор</a>
+      <a href="cnusok-testiv.html" class="nav-link active">Список тестів</a>
+      <a href="rezyltatu-testu.html" class="nav-link">Результати тесту</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="testsListSection" class="card">
+      <div class="card-header">
+        <h1 class="card-title">Список тестів</h1>
+      </div>
+      <div id="savedTestsList" class="test-list"></div>
+    </section>
+
+    <section id="studentIntroCard" class="card" style="display: none;">
+      <div class="card-header">
+        <h2 class="card-title" id="studentTestTitle">Тест</h2>
+      </div>
+      <div class="notice">
+        Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі.
+      </div>
+      <div class="form-group">
+        <label for="studentNameInput">Ім'я та прізвище учня</label>
+        <input type="text" id="studentNameInput" placeholder="Наприклад: Олег Коваленко">
+      </div>
+      <div class="actions-row">
+        <button type="button" class="primary" id="startAttemptBtn">Розпочати тестування</button>
+        <button type="button" id="cancelStudentBtn">Повернутися до списку</button>
+      </div>
+    </section>
+
+    <section id="studentQuizCard" class="card" style="display: none;">
+      <div class="card-header">
+        <h2 class="card-title" id="activeQuizTitle">Тест</h2>
+      </div>
+      <div id="studentQuestionsContainer"></div>
+      <div class="actions-row">
+        <button type="button" class="primary" id="submitAttemptBtn">Завершити тест</button>
+      </div>
+    </section>
+
+    <section id="studentSummaryCard" class="card" style="display: none;">
+      <div class="card-header">
+        <h2 class="card-title">Тест завершено</h2>
+      </div>
+      <div id="studentScoreSummary" class="notice"></div>
+      <div class="actions-row" id="summaryActions">
+        <button type="button" class="primary" id="backToListBtn">До списку тестів</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="fullscreenExitModal" class="fs-prompt-overlay" aria-hidden="true">
+    <div class="fs-prompt-box">
+      <div class="fs-prompt-title">Повернутися до тестування</div>
+      <button type="button" class="primary" id="returnToFullscreenBtn">Повернутися до тестування</button>
     </div>
-    
-    <script>
-        function startTest() {
-            const studentName = document.getElementById('studentName').value;
-            if (!studentName.trim()) {
-                alert('Будь ласка, введіть ім\'я та прізвище учня');
-                return;
-            }
-            window.location.href = 'test-taking.html?student=' + encodeURIComponent(studentName);
-        }
-    </script>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      TESTS: 'tc_tests_v5',
+      RESULTS: 'tc_results_v5',
+      LIVE: 'tc_live_sessions_v5'
+    };
+
+    const state = {
+      tests: [],
+      results: [],
+      liveSessions: {},
+      activeAttempt: null,
+      isDirectLink: false
+    };
+
+    function generateId(length = 16) {
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      let result = '';
+      for (let i = 0; i < length; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+      return result;
+    }
+
+    function encodeBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeBase64Url(token) {
+      let base64 = token.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) base64 += '=';
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function computeDigest(text) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch + i; h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
+    }
+
+    function serializeTestPayload(test) {
+      const compact = {
+        v: 2,
+        id: test.id,
+        s: test.slug,
+        t: test.title,
+        q: test.questions.map((q) => {
+          const sigs = q.options.filter((o) => o.isCorrect).map((o) => computeDigest(`${q.id}:${o.id}:${o.text}`)).sort();
+          return {
+            i: q.id, x: q.text,
+            y: q.type === 'multiple' ? 1 : 0,
+            k: sigs,
+            o: q.options.map((o) => ({ i: o.id, x: o.text }))
+          };
+        })
+      };
+      return encodeBase64Url(JSON.stringify(compact));
+    }
+
+    function deserializeTestPayload(token) {
+      try {
+        const parsed = JSON.parse(decodeBase64Url(token));
+        if (!parsed || parsed.v !== 2 || !Array.isArray(parsed.q)) return null;
+        return {
+          id: parsed.id || generateId(10),
+          slug: parsed.s || generateId(16),
+          title: String(parsed.t || 'Тест'),
+          createdAt: '',
+          questions: parsed.q.map((q) => {
+            const qId = q.i || generateId(8);
+            const sigSet = new Set(Array.isArray(q.k) ? q.k : []);
+            return {
+              id: qId,
+              text: String(q.x || ''),
+              type: q.y === 1 ? 'multiple' : 'single',
+              options: Array.isArray(q.o) ? q.o.map((o) => {
+                const oId = o.i || generateId(6);
+                const oText = String(o.x || '');
+                return { id: oId, text: oText, isCorrect: sigSet.has(computeDigest(`${qId}:${oId}:${oText}`)) };
+              }) : []
+            };
+          })
+        };
+      } catch (e) { return null; }
+    }
+
+    // Ссылка на прохождение теста (работает и на file://, и на сервере)
+    function buildTestUrl(test) {
+      const payload = serializeTestPayload(test);
+      const base = window.location.href.split('#')[0].split('?')[0];
+      return `${base}#/test/${test.slug}?d=${payload}`;
+    }
+
+    function formatTimestamp(date = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}.${String(date.getMilliseconds()).padStart(3, '0')}`;
+    }
+
+    function formatDateTime(date = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    }
+
+    function loadStorage() {
+      try {
+        const rawTests = localStorage.getItem(STORAGE_KEYS.TESTS);
+        state.tests = rawTests ? JSON.parse(rawTests) : [];
+      } catch (e) { state.tests = []; }
+
+      try {
+        const rawResults = localStorage.getItem(STORAGE_KEYS.RESULTS);
+        state.results = rawResults ? JSON.parse(rawResults) : [];
+      } catch (e) { state.results = []; }
+
+      try {
+        const rawLive = localStorage.getItem(STORAGE_KEYS.LIVE);
+        state.liveSessions = rawLive ? JSON.parse(rawLive) : {};
+      } catch (e) { state.liveSessions = {}; }
+    }
+
+    function saveTests() { localStorage.setItem(STORAGE_KEYS.TESTS, JSON.stringify(state.tests)); }
+    function saveResults() { localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(state.results)); }
+
+    function syncLiveSession() {
+      if (!state.activeAttempt) return;
+      state.liveSessions[state.activeAttempt.sessionId] = {
+        sessionId: state.activeAttempt.sessionId,
+        studentName: state.activeAttempt.studentName,
+        testTitle: state.activeAttempt.test.title,
+        totalQuestions: state.activeAttempt.test.questions.length,
+        currentQuestionNumber: state.activeAttempt.currentQuestionNumber,
+        currentQuestionText: state.activeAttempt.currentQuestionText,
+        lastAction: state.activeAttempt.lastAction,
+        status: state.activeAttempt.status,
+        updatedAt: formatDateTime(),
+        clickHistory: state.activeAttempt.clickHistory
+      };
+      localStorage.setItem(STORAGE_KEYS.LIVE, JSON.stringify(state.liveSessions));
+    }
+
+    function removeLiveSession(sessionId) {
+      if (state.liveSessions[sessionId]) {
+        delete state.liveSessions[sessionId];
+        localStorage.setItem(STORAGE_KEYS.LIVE, JSON.stringify(state.liveSessions));
+      }
+    }
+
+    function logStudentClick(qIndex, questionText, optionText, isChecked) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      const time = formatTimestamp(new Date());
+      const qNumber = qIndex + 1;
+      state.activeAttempt.currentQuestionNumber = qNumber;
+      state.activeAttempt.currentQuestionText = questionText;
+      state.activeAttempt.lastAction = isChecked
+        ? `Натиснув на варіант «${optionText}» (Питання №${qNumber})`
+        : `Зняв вибір з варіанту «${optionText}» (Питання №${qNumber})`;
+      state.activeAttempt.clickHistory.push({ timestamp: time, questionNumber: qNumber, questionText, optionText, selected: isChecked });
+      syncLiveSession();
+    }
+
+    function copyTextToClipboard(text, btnElement) {
+      const originalText = btnElement.textContent;
+      const done = () => {
+        btnElement.textContent = 'Скопійовано';
+        setTimeout(() => { btnElement.textContent = originalText; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        done();
+      }
+    }
+
+    function renderSavedTests() {
+      const list = document.getElementById('savedTestsList');
+      list.innerHTML = '';
+
+      if (state.tests.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Тестів ще немає. Створіть тест на сторінці «Конструктор».';
+        list.appendChild(empty);
+        return;
+      }
+
+      state.tests.forEach((test) => {
+        const item = document.createElement('div');
+        item.className = 'test-item';
+
+        const info = document.createElement('div');
+        info.className = 'test-info';
+
+        const title = document.createElement('div');
+        title.style.fontWeight = '600';
+        title.style.fontSize = '15px';
+        title.textContent = test.title;
+
+        const meta = document.createElement('div');
+        meta.className = 'test-meta';
+        meta.textContent = `Питань: ${test.questions.length} | Створено: ${test.createdAt}`;
+
+        const linkBox = document.createElement('div');
+        linkBox.className = 'link-box';
+
+        const linkText = document.createElement('span');
+        linkText.className = 'link-text';
+        const fullUrl = buildTestUrl(test);
+        linkText.textContent = fullUrl;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.textContent = 'Копіювати посилання';
+        copyBtn.addEventListener('click', () => copyTextToClipboard(fullUrl, copyBtn));
+
+        linkBox.appendChild(linkText);
+        linkBox.appendChild(copyBtn);
+        info.appendChild(title);
+        info.appendChild(meta);
+        info.appendChild(linkBox);
+
+        const actions = document.createElement('div');
+        actions.className = 'actions-row';
+
+        // Кнопка "Пройти тест" как ссылка
+        const startLink = document.createElement('a');
+        startLink.className = 'btn primary';
+        startLink.href = fullUrl;
+        startLink.textContent = 'Пройти тест';
+        startLink.target = '_blank';
+        startLink.rel = 'noopener noreferrer';
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'danger';
+        deleteBtn.textContent = 'Видалити';
+        deleteBtn.addEventListener('click', () => {
+          if (confirm('Видалити цей тест?')) {
+            state.tests = state.tests.filter((t) => t.id !== test.id);
+            saveTests();
+            renderSavedTests();
+          }
+        });
+
+        actions.appendChild(startLink);
+        actions.appendChild(deleteBtn);
+
+        item.appendChild(info);
+        item.appendChild(actions);
+        list.appendChild(item);
+      });
+    }
+
+    function openStudentIntro(test, directLink) {
+      state.isDirectLink = directLink;
+      document.getElementById('mainNav').style.display = directLink ? 'none' : 'flex';
+      document.getElementById('cancelStudentBtn').style.display = directLink ? 'none' : 'inline-block';
+      document.getElementById('backToListBtn').style.display = directLink ? 'none' : 'inline-block';
+      document.getElementById('testsListSection').style.display = 'none';
+      document.getElementById('studentIntroCard').style.display = 'block';
+      document.getElementById('studentQuizCard').style.display = 'none';
+      document.getElementById('studentSummaryCard').style.display = 'none';
+      document.getElementById('studentTestTitle').textContent = test.title;
+      document.getElementById('studentNameInput').value = '';
+
+      state.activeAttempt = {
+        sessionId: generateId(12),
+        test,
+        studentName: '',
+        startedAt: null,
+        isRunning: false,
+        status: 'очікує запуску',
+        currentQuestionNumber: 1,
+        currentQuestionText: test.questions[0] ? test.questions[0].text : '',
+        lastAction: 'Зайшов на сторінку тесту',
+        violations: [],
+        keyLogs: [],
+        clickHistory: [],
+        lastBlurTime: 0
+      };
+    }
+
+    function showFullscreenModal() {
+      document.getElementById('studentQuestionsContainer').style.display = 'none';
+      const modal = document.getElementById('fullscreenExitModal');
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function hideFullscreenModal() {
+      const modal = document.getElementById('fullscreenExitModal');
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.getElementById('studentQuestionsContainer').style.display = 'block';
+    }
+
+    function recordViolation(reason) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      const now = Date.now();
+      if (reason === 'Втрата фокусу вікна' && now - state.activeAttempt.lastBlurTime < 300) return;
+      if (reason === 'Перемикання вкладки або згортання вікна') state.activeAttempt.lastBlurTime = now;
+      state.activeAttempt.violations.push({ reason, timestamp: formatTimestamp(new Date()) });
+    }
+
+    function handleMonitorKeydown(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      state.activeAttempt.keyLogs.push({ key: e.key, code: e.code, timestamp: formatTimestamp(new Date()) });
+
+      const isBlocked =
+        e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' ||
+        e.key === 'Escape' || e.key === 'F11' || e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && ['U', 'C', 'X', 'A', 'S', 'P'].includes(e.key.toUpperCase()));
+
+      if (isBlocked) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') recordViolation('Натискання клавіші Shift');
+        else if (e.key === 'Escape') recordViolation('Натискання клавіші Esc');
+        else if (e.key === 'F11') recordViolation('Натискання клавіші F11');
+        else recordViolation(`Заблокована комбінація або клавіша (${e.code || e.key})`);
+        return false;
+      }
+    }
+
+    function handleMonitorCopy(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      e.preventDefault();
+      recordViolation('Спроба копіювання тексту або питання');
+    }
+
+    function handleMonitorCut(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      e.preventDefault();
+      recordViolation('Спроба вирізання тексту');
+    }
+
+    function handleMonitorContextMenu(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      e.preventDefault();
+    }
+
+    function handleMonitorSelectStart(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+      e.preventDefault();
+    }
+
+    function handleMonitorVisibility() {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      if (document.hidden) recordViolation('Перемикання вкладки або згортання вікна');
+    }
+
+    function handleMonitorBlur() {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      recordViolation('Втрата фокусу вікна');
+    }
+
+    function handleFullscreenChange() {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      if (!document.fullscreenElement) {
+        recordViolation('Вихід із повноекранного режиму');
+        showFullscreenModal();
+      } else {
+        hideFullscreenModal();
+      }
+    }
+
+    function attachMonitoringListeners() {
+      document.body.classList.add('exam-lock');
+      document.addEventListener('keydown', handleMonitorKeydown, true);
+      document.addEventListener('copy', handleMonitorCopy, true);
+      document.addEventListener('cut', handleMonitorCut, true);
+      document.addEventListener('contextmenu', handleMonitorContextMenu, true);
+      document.addEventListener('selectstart', handleMonitorSelectStart, true);
+      document.addEventListener('visibilitychange', handleMonitorVisibility);
+      window.addEventListener('blur', handleMonitorBlur);
+      document.addEventListener('fullscreenchange', handleFullscreenChange);
+    }
+
+    function detachMonitoringListeners() {
+      hideFullscreenModal();
+      document.body.classList.remove('exam-lock');
+      document.removeEventListener('keydown', handleMonitorKeydown, true);
+      document.removeEventListener('copy', handleMonitorCopy, true);
+      document.removeEventListener('cut', handleMonitorCut, true);
+      document.removeEventListener('contextmenu', handleMonitorContextMenu, true);
+      document.removeEventListener('selectstart', handleMonitorSelectStart, true);
+      document.removeEventListener('visibilitychange', handleMonitorVisibility);
+      window.removeEventListener('blur', handleMonitorBlur);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    }
+
+    function enterFullscreenImmediately() {
+      const el = document.documentElement;
+      if (document.fullscreenElement) { hideFullscreenModal(); return; }
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (req) {
+        req.call(el).then(() => hideFullscreenModal()).catch(() => showFullscreenModal());
+      }
+    }
+
+    function startStudentQuiz() {
+      const name = document.getElementById('studentNameInput').value.trim();
+      if (!name) { alert('Введіть ім\'я та прізвище учня.'); return; }
+
+      enterFullscreenImmediately();
+      const firstQ = state.activeAttempt.test.questions[0];
+      state.activeAttempt.studentName = name;
+      state.activeAttempt.startedAt = formatDateTime();
+      state.activeAttempt.isRunning = true;
+      state.activeAttempt.status = 'проходить тест';
+      state.activeAttempt.currentQuestionNumber = 1;
+      state.activeAttempt.currentQuestionText = firstQ ? firstQ.text : '';
+      state.activeAttempt.lastAction = 'Розпочав проходження тесту';
+      syncLiveSession();
+
+      document.getElementById('studentIntroCard').style.display = 'none';
+      document.getElementById('studentQuizCard').style.display = 'block';
+      document.getElementById('activeQuizTitle').textContent = state.activeAttempt.test.title;
+      renderStudentQuestions();
+      attachMonitoringListeners();
+    }
+
+    function renderStudentQuestions() {
+      const container = document.getElementById('studentQuestionsContainer');
+      container.innerHTML = '';
+
+      state.activeAttempt.test.questions.forEach((question, qIndex) => {
+        const block = document.createElement('div');
+        block.className = 'student-question';
+
+        const title = document.createElement('div');
+        title.className = 'student-q-title';
+        title.textContent = `${qIndex + 1}. ${question.text}`;
+
+        const hint = document.createElement('div');
+        hint.className = 'student-q-hint';
+        hint.textContent = question.type === 'single'
+          ? 'Оберіть один правильний варіант'
+          : 'Оберіть один або кілька правильних варіантів';
+
+        block.appendChild(title);
+        block.appendChild(hint);
+
+        question.options.forEach((option) => {
+          const label = document.createElement('label');
+          label.className = 'student-option';
+
+          const input = document.createElement('input');
+          input.type = question.type === 'single' ? 'radio' : 'checkbox';
+          input.name = `student_q_${question.id}`;
+          input.value = option.id;
+          input.addEventListener('change', () => logStudentClick(qIndex, question.text, option.text, input.checked));
+
+          const span = document.createElement('span');
+          span.textContent = option.text;
+
+          label.appendChild(input);
+          label.appendChild(span);
+          block.appendChild(label);
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function finishStudentQuiz() {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
+      state.activeAttempt.isRunning = false;
+      detachMonitoringListeners();
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+
+      const test = state.activeAttempt.test;
+      let correctCount = 0;
+
+      test.questions.forEach((question) => {
+        const checkedInputs = Array.from(document.querySelectorAll(`input[name="student_q_${question.id}"]:checked`));
+        const selectedIds = checkedInputs.map((el) => el.value).sort();
+        const correctIds = question.options.filter((o) => o.isCorrect).map((o) => o.id).sort();
+        const isMatch = selectedIds.length === correctIds.length && selectedIds.every((val, idx) => val === correctIds[idx]);
+        if (isMatch) correctCount += 1;
+      });
+
+      const totalQuestions = test.questions.length;
+      const percentage = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+
+      const resultRecord = {
+        id: generateId(10),
+        testId: test.id,
+        testTitle: test.title,
+        studentName: state.activeAttempt.studentName,
+        score: correctCount,
+        total: totalQuestions,
+        percentage,
+        startedAt: state.activeAttempt.startedAt,
+        finishedAt: formatDateTime(),
+        violations: state.activeAttempt.violations,
+        keyLogs: state.activeAttempt.keyLogs,
+        clickHistory: state.activeAttempt.clickHistory
+      };
+
+      state.results.unshift(resultRecord);
+      saveResults();
+      removeLiveSession(state.activeAttempt.sessionId);
+
+      document.getElementById('studentQuestionsContainer').innerHTML = '';
+      document.getElementById('studentQuizCard').style.display = 'none';
+      document.getElementById('studentSummaryCard').style.display = 'block';
+      document.getElementById('studentScoreSummary').textContent =
+        `Учень: ${resultRecord.studentName}. Результат: ${correctCount} із ${totalQuestions} (${percentage}%).`;
+    }
+
+    function checkDirectTestUrl() {
+      const hashClean = window.location.hash.replace(/^#/, '').trim();
+      const searchParams = new URLSearchParams(window.location.search);
+      let slug = '';
+      let dataToken = '';
+
+      if (hashClean) {
+        const [hPath, hQuery] = hashClean.split('?');
+        const match = hPath.match(/\/test\/([a-z0-9_-]+)/i);
+        if (match) slug = match[1];
+        const hParams = new URLSearchParams(hQuery || '');
+        dataToken = hParams.get('d') || '';
+      }
+
+      if (!dataToken) dataToken = searchParams.get('d') || '';
+      if (!slug) slug = searchParams.get('test') || '';
+
+      if (slug || dataToken) {
+        let foundTest = null;
+        if (slug) foundTest = state.tests.find((t) => t.slug === slug) || null;
+        if (!foundTest && dataToken) foundTest = deserializeTestPayload(dataToken);
+        if (foundTest) { openStudentIntro(foundTest, true); return; }
+      }
+
+      renderSavedTests();
+    }
+
+    loadStorage();
+    checkDirectTestUrl();
+
+    document.getElementById('startAttemptBtn').addEventListener('click', startStudentQuiz);
+
+    document.getElementById('returnToFullscreenBtn').addEventListener('click', () => {
+      enterFullscreenImmediately();
+    });
+
+    document.getElementById('cancelStudentBtn').addEventListener('click', () => {
+      detachMonitoringListeners();
+      if (state.activeAttempt) removeLiveSession(state.activeAttempt.sessionId);
+      state.activeAttempt = null;
+      document.getElementById('studentIntroCard').style.display = 'none';
+      document.getElementById('testsListSection').style.display = 'block';
+      renderSavedTests();
+    });
+
+    document.getElementById('submitAttemptBtn').addEventListener('click', finishStudentQuiz);
+
+    document.getElementById('backToListBtn').addEventListener('click', () => {
+      document.getElementById('studentSummaryCard').style.display = 'none';
+      document.getElementById('testsListSection').style.display = 'block';
+      renderSavedTests();
+    });
+
+    window.addEventListener('hashchange', checkDirectTestUrl);
+  </script>
 </body>
 </html>
