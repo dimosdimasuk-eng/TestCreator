@@ -26,6 +26,7 @@
     button.primary:hover, .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     button.danger { color: var(--danger); }
     button.danger:hover { background: var(--warning-bg); border-color: var(--warning-border); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .container { max-width: 960px; margin: 28px auto; padding: 0 20px 60px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin-bottom: 20px; }
@@ -48,18 +49,20 @@
     input[type="text"] { width: 100%; padding: 9px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); }
 
     .notice { padding: 12px 14px; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 4px; font-size: 14px; margin-bottom: 16px; }
-    .student-question { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .student-question:last-of-type { border-bottom: none; }
-    .student-q-title { font-weight: 600; margin-bottom: 8px; font-size: 16px; }
-    .student-option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 8px; cursor: pointer; background: var(--surface); }
+    
+    /* Поетапне проходження */
+    .question-progress { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
+    .student-question { margin-bottom: 20px; }
+    .student-q-title { font-weight: 600; margin-bottom: 16px; font-size: 18px; }
+    .student-option { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 10px; cursor: pointer; background: var(--surface); font-size: 15px; transition: background 0.2s; }
     .student-option:hover { background: var(--surface-alt); }
-    .student-option input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .student-option input { width: 18px; height: 18px; accent-color: var(--accent); }
 
     /* Модалка виходу з повноекрану */
-    .fs-prompt-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
+    .fs-prompt-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
     .fs-prompt-overlay.active { display: flex; }
-    .fs-prompt-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 24px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-    .fs-prompt-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; }
+    .fs-prompt-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .fs-prompt-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
     
     /* Зелена кнопка повернення */
     .btn-success {
@@ -67,7 +70,8 @@
       border-color: var(--accent);
       color: var(--accent-text);
       font-weight: 600;
-      padding: 10px 20px;
+      padding: 12px 24px;
+      font-size: 15px;
     }
     .btn-success:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
   </style>
@@ -83,14 +87,16 @@
   </header>
 
   <main class="container">
+    <!-- Список тестів -->
     <section id="testsListSection" class="card">
       <div class="card-header"><h1 class="card-title">Список тестів</h1></div>
       <div id="savedTestsList" class="test-list"></div>
     </section>
 
+    <!-- Введення імені -->
     <section id="studentIntroCard" class="card" style="display: none;">
       <div class="card-header"><h2 class="card-title" id="studentTestTitle">Тест</h2></div>
-      <div class="notice">Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі (якщо увімкнено).</div>
+      <div class="notice">Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі (якщо увімкнено вчителем).</div>
       
       <!-- Окремі поля для імені та прізвища -->
       <div class="name-row">
@@ -109,14 +115,19 @@
       </div>
     </section>
 
+    <!-- Проходження тесту (поетапно) -->
     <section id="studentQuizCard" class="card" style="display: none;">
       <div class="card-header"><h2 class="card-title" id="activeQuizTitle">Тест</h2></div>
-      <div id="studentQuestionsContainer"></div>
-      <div class="actions-row">
-        <button type="button" class="primary" id="submitAttemptBtn">Завершити тест</button>
+      <div id="studentQuestionsContainer">
+        <!-- Сюди рендериться одне питання -->
+      </div>
+      <div class="actions-row" style="margin-top: 20px;">
+        <button type="button" class="primary" id="nextQuestionBtn">Далі</button>
+        <button type="button" class="primary" id="submitAttemptBtn" style="display: none;">Завершити тест</button>
       </div>
     </section>
 
+    <!-- Результат -->
     <section id="studentSummaryCard" class="card" style="display: none;">
       <div class="card-header"><h2 class="card-title">Тест завершено</h2></div>
       <div id="studentScoreSummary" class="notice"></div>
@@ -214,7 +225,6 @@
         const item = document.createElement('div');
         item.className = 'test-item';
 
-        // Коротке посилання на основі slug
         const base = window.location.href.split('?')[0].split('#')[0];
         const fullUrl = `${base}#/test/${test.slug}`;
 
@@ -241,7 +251,6 @@
         const actions = document.createElement('div');
         actions.className = 'actions-row';
 
-        // Кнопка-ссылка Пройти тест
         const startLink = document.createElement('a');
         startLink.className = 'btn primary';
         startLink.href = fullUrl;
@@ -283,18 +292,19 @@
         studentName: '', studentSurname: '',
         startedAt: null, isRunning: false,
         status: 'очікує запуску',
+        currentQuestionIndex: 0, // Поточний індекс питання
         currentQuestionNumber: 1,
         currentQuestionText: test.questions[0]?.text || '',
         lastAction: 'Зайшов на сторінку тесту',
-        violations: [], keyLogs: [], clickHistory: [], lastBlurTime: 0
+        violations: [], keyLogs: [], clickHistory: [], lastBlurTime: 0,
+        answers: {} // Зберігаємо відповіді: { questionId: [optionId1, ...] }
       };
     }
 
-    // ================= МОНІТОРИНГ (КЕЙЛОГЕР ТА ПОВНОЕКРАН) =================
+    // ================= МОНІТОРИНГ =================
 
     function recordViolation(reason) {
       if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
-      // Фіксуємо тільки якщо увімкнено кейлогер
       if (!state.activeAttempt.test.settings.keylogger) return;
       
       const now = Date.now();
@@ -306,7 +316,7 @@
 
     function handleMonitorKeydown(e) {
       if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
-      if (!state.activeAttempt.test.settings.keylogger) return; // Якщо вимкнено - не логуємо
+      if (!state.activeAttempt.test.settings.keylogger) return;
 
       state.activeAttempt.keyLogs.push({ key: e.key, code: e.code, timestamp: formatTimestamp() });
 
@@ -393,6 +403,7 @@
       state.activeAttempt.startedAt = formatDateTime();
       state.activeAttempt.isRunning = true;
       state.activeAttempt.status = 'проходить тест';
+      state.activeAttempt.currentQuestionIndex = 0;
       state.activeAttempt.currentQuestionNumber = 1;
       state.activeAttempt.currentQuestionText = firstQ?.text || '';
       state.activeAttempt.lastAction = 'Розпочав тест';
@@ -401,36 +412,80 @@
       document.getElementById('studentIntroCard').style.display = 'none';
       document.getElementById('studentQuizCard').style.display = 'block';
       document.getElementById('activeQuizTitle').textContent = state.activeAttempt.test.title;
-      renderStudentQuestions();
+      
+      renderSingleQuestion(0);
+      updateQuizNavigation();
       attachListeners();
     }
 
-    function renderStudentQuestions() {
+    function renderSingleQuestion(index) {
       const container = document.getElementById('studentQuestionsContainer');
-      container.innerHTML = '';
+      const test = state.activeAttempt.test;
+      const q = test.questions[index];
+      
+      container.innerHTML = `
+        <div class="question-progress">Питання ${index + 1} з ${test.questions.length}</div>
+        <div class="student-question">
+          <div class="student-q-title">${q.text}</div>
+          <div id="optionsList_${q.id}"></div>
+        </div>
+      `;
 
-      state.activeAttempt.test.questions.forEach((q, qIdx) => {
-        const block = document.createElement('div');
-        block.className = 'student-question';
-        block.innerHTML = `<div class="student-q-title">${qIdx + 1}. ${q.text}</div>`;
+      const optionsList = document.getElementById(`optionsList_${q.id}`);
+      const savedAnswers = state.activeAttempt.answers[q.id] || [];
 
-        q.options.forEach(opt => {
-          const label = document.createElement('label');
-          label.className = 'student-option';
-          const input = document.createElement('input');
-          input.type = q.type === 'single' ? 'radio' : 'checkbox';
-          input.name = `student_q_${q.id}`;
-          input.value = opt.id;
-          input.onchange = () => logStudentClick(qIdx, q.text, opt.text, input.checked);
-          
-          const span = document.createElement('span');
-          span.textContent = opt.text;
+      q.options.forEach(opt => {
+        const label = document.createElement('label');
+        label.className = 'student-option';
+        
+        const input = document.createElement('input');
+        input.type = q.type === 'single' ? 'radio' : 'checkbox';
+        input.name = `student_q_${q.id}`;
+        input.value = opt.id;
+        input.checked = savedAnswers.includes(opt.id);
+        
+        input.onchange = () => {
+          if (q.type === 'single') {
+            state.activeAttempt.answers[q.id] = [opt.id];
+          } else {
+            let arr = state.activeAttempt.answers[q.id] || [];
+            if (input.checked) arr.push(opt.id);
+            else arr = arr.filter(id => id !== opt.id);
+            state.activeAttempt.answers[q.id] = arr;
+          }
+          logStudentClick(index, q.text, opt.text, input.checked);
+        };
 
-          label.append(input, span);
-          block.appendChild(label);
-        });
-        container.appendChild(block);
+        const span = document.createElement('span');
+        span.textContent = opt.text;
+
+        label.append(input, span);
+        optionsList.appendChild(label);
       });
+    }
+
+    function updateQuizNavigation() {
+      const test = state.activeAttempt.test;
+      const isLast = state.activeAttempt.currentQuestionIndex === test.questions.length - 1;
+      
+      document.getElementById('nextQuestionBtn').style.display = isLast ? 'none' : 'inline-block';
+      document.getElementById('submitAttemptBtn').style.display = isLast ? 'inline-block' : 'none';
+    }
+
+    function goToNextQuestion() {
+      const test = state.activeAttempt.test;
+      const currentIndex = state.activeAttempt.currentQuestionIndex;
+      
+      if (currentIndex < test.questions.length - 1) {
+        state.activeAttempt.currentQuestionIndex++;
+        state.activeAttempt.currentQuestionNumber = state.activeAttempt.currentQuestionIndex + 1;
+        state.activeAttempt.currentQuestionText = test.questions[state.activeAttempt.currentQuestionIndex].text;
+        state.activeAttempt.lastAction = `Перейшов до питання №${state.activeAttempt.currentQuestionNumber}`;
+        syncLiveSession();
+        
+        renderSingleQuestion(state.activeAttempt.currentQuestionIndex);
+        updateQuizNavigation();
+      }
     }
 
     function finishStudentQuiz() {
@@ -443,9 +498,15 @@
       let correctCount = 0;
 
       test.questions.forEach(q => {
-        const checked = Array.from(document.querySelectorAll(`input[name="student_q_${q.id}"]:checked`)).map(el => el.value).sort();
-        const correct = q.options.filter(o => o.isCorrect).map(o => o.id).sort();
-        if (checked.length === correct.length && checked.every((v, i) => v === correct[i])) correctCount++;
+        const selected = state.activeAttempt.answers[q.id] || [];
+        const correct = q.options.filter(o => o.isCorrect).map(o => o.id);
+        
+        const selectedSorted = [...selected].sort();
+        const correctSorted = [...correct].sort();
+        
+        if (selectedSorted.length === correctSorted.length && selectedSorted.every((v, i) => v === correctSorted[i])) {
+          correctCount++;
+        }
       });
 
       const total = test.questions.length;
@@ -488,6 +549,9 @@
 
     document.getElementById('startAttemptBtn').onclick = startStudentQuiz;
     document.getElementById('returnToFullscreenBtn').onclick = enterFullscreen;
+    document.getElementById('nextQuestionBtn').onclick = goToNextQuestion;
+    document.getElementById('submitAttemptBtn').onclick = finishStudentQuiz;
+    
     document.getElementById('cancelStudentBtn').onclick = () => {
       detachListeners();
       if (state.activeAttempt) removeLiveSession(state.activeAttempt.sessionId);
@@ -496,12 +560,13 @@
       document.getElementById('testsListSection').style.display = 'block';
       renderSavedTests();
     };
-    document.getElementById('submitAttemptBtn').onclick = finishStudentQuiz;
+    
     document.getElementById('backToListBtn').onclick = () => {
       document.getElementById('studentSummaryCard').style.display = 'none';
       document.getElementById('testsListSection').style.display = 'block';
       renderSavedTests();
     };
+    
     window.addEventListener('hashchange', checkDirectTestUrl);
   </script>
 </body>
