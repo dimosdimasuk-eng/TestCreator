@@ -17,7 +17,6 @@
       --accent-hover: #215430;
       --accent-text: #ffffff;
       --danger: #b42318;
-      --danger-hover: #912018;
       --warning-bg: #fef3f2;
       --warning-border: #fecdca;
     }
@@ -33,7 +32,6 @@
       --accent-hover: #93370d;
       --accent-text: #ffffff;
       --danger: #b42318;
-      --danger-hover: #912018;
       --warning-bg: #fef3f2;
       --warning-border: #fecdca;
     }
@@ -49,7 +47,6 @@
       --accent-hover: #1e40af;
       --accent-text: #ffffff;
       --danger: #b42318;
-      --danger-hover: #912018;
       --warning-bg: #fef3f2;
       --warning-border: #fecdca;
     }
@@ -65,7 +62,6 @@
       --accent-hover: #115e59;
       --accent-text: #ffffff;
       --danger: #b42318;
-      --danger-hover: #912018;
       --warning-bg: #fef3f2;
       --warning-border: #fecdca;
     }
@@ -87,6 +83,8 @@
     body.exam-lock {
       user-select: none;
       -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
     }
 
     .topbar {
@@ -254,21 +252,6 @@
       border-color: var(--accent);
     }
 
-    .checkbox-inline {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .checkbox-inline input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--accent);
-    }
-
     .question-builder-card {
       border: 1px solid var(--border);
       background-color: var(--surface-alt);
@@ -426,13 +409,40 @@
       margin-bottom: 16px;
     }
 
-    .review-item {
-      padding: 10px 12px;
+    .fs-prompt-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .fs-prompt-overlay.active {
+      display: flex;
+    }
+
+    .fs-prompt-box {
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .fs-prompt-title {
+      font-size: 16px;
+      font-weight: 700;
       margin-bottom: 10px;
-      background-color: var(--surface-alt);
+    }
+
+    .fs-prompt-text {
       font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
     }
 
     table {
@@ -550,12 +560,6 @@
           <label for="testTitleInput">Назва тесту</label>
           <input type="text" id="testTitleInput" placeholder="Введіть назву тесту">
         </div>
-        <div class="form-group">
-          <label class="checkbox-inline">
-            <input type="checkbox" id="showCorrectAfterInput">
-            <span>Показувати учню правильні відповіді після завершення тесту</span>
-          </label>
-        </div>
         <div id="questionsBuilderContainer"></div>
         <div class="actions-row">
           <button type="button" id="addQuestionBtn">Додати питання</button>
@@ -594,7 +598,6 @@
       <div class="card" id="studentQuizCard" style="display: none;">
         <div class="card-header">
           <h2 class="card-title" id="activeQuizTitle">Тест</h2>
-          <button type="button" id="fullscreenBtn">Повноекранний режим</button>
         </div>
         <div id="studentQuestionsContainer"></div>
         <div class="actions-row">
@@ -607,7 +610,6 @@
           <h2 class="card-title">Тест завершено</h2>
         </div>
         <div id="studentScoreSummary" class="notice"></div>
-        <div id="studentAnswersReview"></div>
         <div class="actions-row" id="studentSummaryActions">
           <button type="button" class="primary" id="backToTestsAfterFinishBtn">До списку тестів</button>
         </div>
@@ -625,11 +627,19 @@
     </section>
   </main>
 
+  <div id="fullscreenExitModal" class="fs-prompt-overlay" aria-hidden="true">
+    <div class="fs-prompt-box">
+      <div class="fs-prompt-title">Повноекранний режим вимкнено</div>
+      <div class="fs-prompt-text">Для продовження роботи з тестом необхідно повернутися у повноекранний режим.</div>
+      <button type="button" class="primary" id="returnToFullscreenBtn">Повернутися до тестування (Так)</button>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEYS = {
-      TESTS: 'tc_tests_v2',
-      RESULTS: 'tc_results_v2',
-      THEME: 'tc_theme_v2'
+      TESTS: 'tc_tests_v3',
+      RESULTS: 'tc_results_v3',
+      THEME: 'tc_theme_v3'
     };
 
     const state = {
@@ -671,23 +681,41 @@
       return new TextDecoder().decode(bytes);
     }
 
+    function computeDigest(text) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch + i;
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
+    }
+
     function serializeTestPayload(test) {
       const compact = {
-        v: 1,
+        v: 2,
         id: test.id,
         s: test.slug,
         t: test.title,
-        r: test.showCorrectAnswers ? 1 : 0,
-        q: test.questions.map((q) => ({
-          i: q.id,
-          x: q.text,
-          y: q.type === 'multiple' ? 1 : 0,
-          o: q.options.map((o) => ({
-            i: o.id,
-            x: o.text,
-            c: o.isCorrect ? 1 : 0
-          }))
-        }))
+        q: test.questions.map((q) => {
+          const sigs = q.options
+            .filter((o) => o.isCorrect)
+            .map((o) => computeDigest(`${q.id}:${o.id}:${o.text}`))
+            .sort();
+          return {
+            i: q.id,
+            x: q.text,
+            y: q.type === 'multiple' ? 1 : 0,
+            k: sigs,
+            o: q.options.map((o) => ({
+              i: o.id,
+              x: o.text
+            }))
+          };
+        })
       };
       return encodeBase64Url(JSON.stringify(compact));
     }
@@ -695,27 +723,36 @@
     function deserializeTestPayload(token) {
       try {
         const parsed = JSON.parse(decodeBase64Url(token));
-        if (!parsed || parsed.v !== 1 || !Array.isArray(parsed.q)) {
+        if (!parsed || parsed.v !== 2 || !Array.isArray(parsed.q)) {
           return null;
         }
         return {
           id: parsed.id || generateSlug(10),
           slug: parsed.s || generateSlug(16),
           title: String(parsed.t || 'Тест'),
-          showCorrectAnswers: parsed.r === 1,
           createdAt: '',
-          questions: parsed.q.map((q) => ({
-            id: q.i || generateSlug(8),
-            text: String(q.x || ''),
-            type: q.y === 1 ? 'multiple' : 'single',
-            options: Array.isArray(q.o)
-              ? q.o.map((o) => ({
-                  id: o.i || generateSlug(6),
-                  text: String(o.x || ''),
-                  isCorrect: o.c === 1
-                }))
-              : []
-          }))
+          questions: parsed.q.map((q) => {
+            const qId = q.i || generateSlug(8);
+            const sigSet = new Set(Array.isArray(q.k) ? q.k : []);
+            const opts = Array.isArray(q.o)
+              ? q.o.map((o) => {
+                  const oId = o.i || generateSlug(6);
+                  const oText = String(o.x || '');
+                  const digest = computeDigest(`${qId}:${oId}:${oText}`);
+                  return {
+                    id: oId,
+                    text: oText,
+                    isCorrect: sigSet.has(digest)
+                  };
+                })
+              : [];
+            return {
+              id: qId,
+              text: String(q.x || ''),
+              type: q.y === 1 ? 'multiple' : 'single',
+              options: opts
+            };
+          })
         };
       } catch (e) {
         return null;
@@ -838,7 +875,6 @@
 
     function resetBuilder() {
       document.getElementById('testTitleInput').value = '';
-      document.getElementById('showCorrectAfterInput').checked = false;
       state.builderQuestions = [createEmptyQuestion()];
       renderBuilderQuestions();
     }
@@ -1010,8 +1046,6 @@
         }
       }
 
-      const showCorrectAnswers = document.getElementById('showCorrectAfterInput').checked;
-
       const cleanQuestions = state.builderQuestions.map((q) => ({
         id: q.id,
         text: q.text.trim(),
@@ -1029,7 +1063,6 @@
         id: generateSlug(10),
         slug: generateSlug(16),
         title,
-        showCorrectAnswers,
         createdAt: formatDateTime(),
         questions: cleanQuestions
       };
@@ -1087,13 +1120,9 @@
         title.style.fontSize = '15px';
         title.textContent = test.title;
 
-        const answersPolicyText = test.showCorrectAnswers
-          ? 'показ відповідей дозволено'
-          : 'відповіді приховано';
-
         const meta = document.createElement('div');
         meta.className = 'test-meta';
-        meta.textContent = `Питань: ${test.questions.length} | Створено: ${test.createdAt} | Режим: ${answersPolicyText}`;
+        meta.textContent = `Питань: ${test.questions.length} | Створено: ${test.createdAt}`;
 
         const linkBox = document.createElement('div');
         linkBox.className = 'link-box';
@@ -1171,9 +1200,9 @@
       document.getElementById('studentIntroCard').style.display = 'block';
       document.getElementById('studentQuizCard').style.display = 'none';
       document.getElementById('studentSummaryCard').style.display = 'none';
-      document.getElementById('studentAnswersReview').innerHTML = '';
       document.getElementById('studentTestTitle').textContent = test.title;
       document.getElementById('studentNameInput').value = '';
+      hideFullscreenModal();
 
       state.activeAttempt = {
         test,
@@ -1184,6 +1213,18 @@
         keyLogs: [],
         lastBlurTime: 0
       };
+    }
+
+    function showFullscreenModal() {
+      const modal = document.getElementById('fullscreenExitModal');
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function hideFullscreenModal() {
+      const modal = document.getElementById('fullscreenExitModal');
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
     }
 
     function recordViolation(reason) {
@@ -1217,25 +1258,63 @@
         timestamp
       });
 
-      const isInspectShortcut =
+      const isBlockedKey =
+        e.key === 'Shift' ||
+        e.code === 'ShiftLeft' ||
+        e.code === 'ShiftRight' ||
+        e.key === 'Escape' ||
+        e.code === 'Escape' ||
+        e.key === 'F11' ||
+        e.code === 'F11' ||
         e.key === 'F12' ||
         e.code === 'F12' ||
         (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(e.key.toUpperCase())) ||
-        (e.ctrlKey && e.key.toUpperCase() === 'U');
+        (e.ctrlKey && ['U', 'C', 'X', 'A', 'S', 'P'].includes(e.key.toUpperCase()));
 
-      if (isInspectShortcut) {
+      if (isBlockedKey) {
         e.preventDefault();
-        recordViolation(`Спроба відкрити інструменти розробника або код сторінки (${e.code || e.key})`);
+        e.stopPropagation();
+        if (e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+          recordViolation('Натискання клавіші Shift');
+        } else if (e.key === 'Escape' || e.code === 'Escape') {
+          recordViolation('Натискання клавіші Esc');
+        } else if (e.key === 'F11' || e.code === 'F11') {
+          recordViolation('Натискання клавіші F11');
+        } else {
+          recordViolation(`Заблокована комбінація або клавіша (${e.code || e.key})`);
+        }
+        return false;
+      }
+    }
+
+    function handleMonitorCopy(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) {
         return;
       }
+      e.preventDefault();
+      recordViolation('Спроба копіювання тексту або питання');
+    }
 
-      if (e.key === 'F11' || e.code === 'F11') {
-        recordViolation('Натискання клавіші F11');
+    function handleMonitorCut(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) {
+        return;
       }
+      e.preventDefault();
+      recordViolation('Спроба вирізання тексту');
     }
 
     function handleMonitorContextMenu(e) {
       if (!state.activeAttempt || !state.activeAttempt.isRunning) {
+        return;
+      }
+      e.preventDefault();
+    }
+
+    function handleMonitorSelectStart(e) {
+      if (!state.activeAttempt || !state.activeAttempt.isRunning) {
+        return;
+      }
+      if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text') {
         return;
       }
       e.preventDefault();
@@ -1263,22 +1342,32 @@
       }
       if (!document.fullscreenElement) {
         recordViolation('Вихід із повноекранного режиму');
+        showFullscreenModal();
+      } else {
+        hideFullscreenModal();
       }
     }
 
     function attachMonitoringListeners() {
       document.body.classList.add('exam-lock');
       document.addEventListener('keydown', handleMonitorKeydown, true);
+      document.addEventListener('copy', handleMonitorCopy, true);
+      document.addEventListener('cut', handleMonitorCut, true);
       document.addEventListener('contextmenu', handleMonitorContextMenu, true);
+      document.addEventListener('selectstart', handleMonitorSelectStart, true);
       document.addEventListener('visibilitychange', handleMonitorVisibility);
       window.addEventListener('blur', handleMonitorBlur);
       document.addEventListener('fullscreenchange', handleFullscreenChange);
     }
 
     function detachMonitoringListeners() {
+      hideFullscreenModal();
       document.body.classList.remove('exam-lock');
       document.removeEventListener('keydown', handleMonitorKeydown, true);
+      document.removeEventListener('copy', handleMonitorCopy, true);
+      document.removeEventListener('cut', handleMonitorCut, true);
       document.removeEventListener('contextmenu', handleMonitorContextMenu, true);
+      document.removeEventListener('selectstart', handleMonitorSelectStart, true);
       document.removeEventListener('visibilitychange', handleMonitorVisibility);
       window.removeEventListener('blur', handleMonitorBlur);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
@@ -1292,7 +1381,8 @@
       const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
       if (req) {
         req.call(el).catch(() => {
-          recordViolation('Браузер заблокував автоматичний перехід у повноекранний режим');
+          recordViolation('Браузер заблокував перехід у повноекранний режим');
+          showFullscreenModal();
         });
       }
     }
@@ -1374,7 +1464,6 @@
 
       const test = state.activeAttempt.test;
       let correctCount = 0;
-      const questionDetails = [];
 
       test.questions.forEach((question) => {
         const checkedInputs = Array.from(
@@ -1393,13 +1482,6 @@
         if (isMatch) {
           correctCount += 1;
         }
-
-        questionDetails.push({
-          text: question.text,
-          isMatch,
-          selectedTexts: question.options.filter((o) => selectedIds.includes(o.id)).map((o) => o.text),
-          correctTexts: question.options.filter((o) => o.isCorrect).map((o) => o.text)
-        });
       });
 
       const totalQuestions = test.questions.length;
@@ -1427,33 +1509,6 @@
       document.getElementById('studentSummaryCard').style.display = 'block';
       document.getElementById('studentScoreSummary').textContent =
         `Учень: ${resultRecord.studentName}. Результат: ${correctCount} із ${totalQuestions} (${percentage}%).`;
-
-      const reviewContainer = document.getElementById('studentAnswersReview');
-      reviewContainer.innerHTML = '';
-
-      if (test.showCorrectAnswers) {
-        questionDetails.forEach((item, idx) => {
-          const box = document.createElement('div');
-          box.className = 'review-item';
-
-          const qTitle = document.createElement('div');
-          qTitle.style.fontWeight = '600';
-          qTitle.textContent = `${idx + 1}. ${item.text} — ${item.isMatch ? 'Правильно' : 'Неправильно'}`;
-
-          const userAns = document.createElement('div');
-          userAns.className = 'test-meta';
-          userAns.textContent = `Ваша відповідь: ${item.selectedTexts.length ? item.selectedTexts.join(', ') : 'не обрано'}`;
-
-          const rightAns = document.createElement('div');
-          rightAns.className = 'test-meta';
-          rightAns.textContent = `Правильна відповідь: ${item.correctTexts.join(', ')}`;
-
-          box.appendChild(qTitle);
-          box.appendChild(userAns);
-          box.appendChild(rightAns);
-          reviewContainer.appendChild(box);
-        });
-      }
     }
 
     function renderResultsPanel() {
@@ -1517,7 +1572,7 @@
 
         const violHeading = document.createElement('div');
         violHeading.className = 'sub-heading';
-        violHeading.textContent = 'Зафіксовані виходи, повноекранний режим та події F11';
+        violHeading.textContent = 'Зафіксовані виходи, повноекранний режим та події контролю';
         details.appendChild(violHeading);
 
         if (res.violations.length === 0) {
@@ -1626,16 +1681,14 @@
 
       document.getElementById('startAttemptBtn').addEventListener('click', startStudentQuiz);
 
+      document.getElementById('returnToFullscreenBtn').addEventListener('click', () => {
+        enterFullscreenImmediately();
+      });
+
       document.getElementById('cancelStudentBtn').addEventListener('click', () => {
         detachMonitoringListeners();
         state.activeAttempt = null;
         switchView('tests');
-      });
-
-      document.getElementById('fullscreenBtn').addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          enterFullscreenImmediately();
-        }
       });
 
       document.getElementById('submitAttemptBtn').addEventListener('click', finishStudentQuiz);
