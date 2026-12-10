@@ -36,10 +36,19 @@
     .option-row { display: flex; align-items: center; gap: 10px; background: var(--surface); padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; }
     .option-row input[type="text"] { border: none; padding: 4px 6px; }
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-    .settings-row { display: flex; flex-direction: column; gap: 10px; background: var(--surface-alt); padding: 14px; border-radius: 6px; border: 1px solid var(--border); margin-bottom: 16px; }
+    
+    /* Блок налаштувань, який завжди видно */
+    .settings-section {
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .settings-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+    .settings-row { display: flex; flex-direction: column; gap: 10px; }
     .checkbox-label { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; cursor: pointer; margin: 0; }
     .checkbox-label input { width: 16px; height: 16px; accent-color: var(--accent); }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -56,39 +65,29 @@
     <div class="card">
       <div class="card-header"><h1 class="card-title">Новий тест</h1></div>
       
-      <!-- Крок 1: Назва та питання -->
-      <div id="step1">
-        <div class="form-group">
-          <label for="testTitleInput">Назва тесту</label>
-          <input type="text" id="testTitleInput" placeholder="Введіть назву тесту">
-        </div>
-        <div id="questionsBuilderContainer"></div>
-        <div class="actions-row">
-          <button type="button" id="addQuestionBtn">Додати питання</button>
-          <button type="button" class="primary" id="goToSettingsBtn">Створити тест</button>
-        </div>
+      <div class="form-group">
+        <label for="testTitleInput">Назва тесту</label>
+        <input type="text" id="testTitleInput" placeholder="Введіть назву тесту">
       </div>
 
-      <!-- Крок 2: Налаштування -->
-      <div id="step2" class="hidden">
-        <div class="form-group">
-          <h2 class="card-title" style="margin-bottom: 12px;">Налаштування тесту</h2>
-          <p style="font-size: 14px; margin-bottom: 16px; color: var(--text-muted);">Налаштуйте параметри безпеки та відображення.</p>
-        </div>
+      <div id="questionsBuilderContainer"></div>
+      <div class="settings-section">
+        <div class="settings-title">Налаштування тесту</div>
         <div class="settings-row">
           <label class="checkbox-label">
             <input type="checkbox" id="settingFullscreen" checked>
-            повноекранний режим
+            Повноекранний режим
           </label>
           <label class="checkbox-label">
             <input type="checkbox" id="settingKeylogger" checked>
             кейлогер
           </label>
         </div>
-        <div class="actions-row">
-          <button type="button" id="backToStep1Btn">Назад до питань</button>
-          <button type="button" class="primary" id="saveTestBtn">Зберегти тест та завантажити tests.json</button>
-        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="addQuestionBtn">Додати питання</button>
+        <button type="button" class="primary" id="saveTestBtn">Зберегти тест</button>
       </div>
     </div>
   </main>
@@ -120,7 +119,7 @@
       const downloadAnchorNode = document.createElement('a');
       downloadAnchorNode.setAttribute("href", dataStr);
       downloadAnchorNode.setAttribute("download", "tests.json");
-      document.body.appendChild(downloadAnchorNode); // required for firefox
+      document.body.appendChild(downloadAnchorNode);
       downloadAnchorNode.click();
       downloadAnchorNode.remove();
     }
@@ -139,8 +138,6 @@
       document.getElementById('settingKeylogger').checked = true;
       state.builderQuestions = [createEmptyQuestion()];
       renderBuilderQuestions();
-      document.getElementById('step1').classList.remove('hidden');
-      document.getElementById('step2').classList.add('hidden');
     }
 
     function renderBuilderQuestions() {
@@ -221,7 +218,7 @@
       });
     }
 
-    function handleGoToSettings() {
+    function handleSaveTest() {
       const title = document.getElementById('testTitleInput').value.trim();
       if (!title) return alert('Введіть назву тесту.');
 
@@ -233,13 +230,6 @@
         if (!filled.some(o => o.isCorrect)) return alert(`Питання №${i + 1}: оберіть правильний.`);
       }
 
-      document.getElementById('step1').classList.add('hidden');
-      document.getElementById('step2').classList.remove('hidden');
-    }
-
-    function handleSaveTest() {
-      const title = document.getElementById('testTitleInput').value.trim();
-      
       const cleanQuestions = state.builderQuestions.map(q => ({
         id: q.id, text: q.text.trim(), type: q.type,
         options: q.options.filter(o => o.text.trim()).map(o => ({ id: o.id, text: o.text.trim(), isCorrect: !!o.isCorrect }))
@@ -259,7 +249,7 @@
 
       state.tests.unshift(newTest);
       saveTests();
-      downloadTestsJson(); // Завантажуємо tests.json
+      downloadTestsJson();
       
       resetBuilder();
       window.location.href = 'cnusok-testiv.html';
@@ -271,11 +261,6 @@
     document.getElementById('addQuestionBtn').onclick = () => {
       state.builderQuestions.push(createEmptyQuestion());
       renderBuilderQuestions();
-    };
-    document.getElementById('goToSettingsBtn').onclick = handleGoToSettings;
-    document.getElementById('backToStep1Btn').onclick = () => {
-      document.getElementById('step2').classList.add('hidden');
-      document.getElementById('step1').classList.remove('hidden');
     };
     document.getElementById('saveTestBtn').onclick = handleSaveTest;
   </script>
