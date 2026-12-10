@@ -13,13 +13,11 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
     body.exam-lock { user-select: none; -webkit-user-select: none; }
-    
     .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { font-size: 18px; font-weight: 700; }
     .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
     .nav-link { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
     .nav-link.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-
     button, .btn { font-family: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
     button:hover, .btn:hover { background: var(--surface-alt); }
     button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
@@ -27,53 +25,46 @@
     button.danger { color: var(--danger); }
     button.danger:hover { background: var(--warning-bg); border-color: var(--warning-border); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-
     .container { max-width: 960px; margin: 28px auto; padding: 0 20px 60px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin-bottom: 20px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
     .card-title { font-size: 17px; font-weight: 600; }
-
     .test-list { display: flex; flex-direction: column; gap: 12px; }
     .test-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); gap: 16px; flex-wrap: wrap; }
     .test-info { flex: 1; min-width: 260px; }
     .test-meta { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
-    
     .link-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; background: var(--surface-alt); padding: 8px 10px; border-radius: 4px; border: 1px solid var(--border); font-family: monospace; font-size: 13px; }
     .link-text { word-break: break-all; }
-    
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .form-group { margin-bottom: 16px; }
-    .name-row { display: flex; gap: 12px; }
-    .name-row .form-group { flex: 1; margin-bottom: 0; }
+    
+    /* Ім'я та прізвище в стовпчик */
+    .name-col { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 0; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     input[type="text"] { width: 100%; padding: 9px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); }
-
     .notice { padding: 12px 14px; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 4px; font-size: 14px; margin-bottom: 16px; }
     
-    /* Поетапне проходження */
-    .question-progress { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
+    .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .question-progress { font-size: 14px; color: var(--text-muted); font-weight: 600; }
+    .questions-left { font-size: 14px; color: var(--accent); font-weight: 700; background: var(--surface-alt); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--accent); }
+    
     .student-question { margin-bottom: 20px; }
     .student-q-title { font-weight: 600; margin-bottom: 16px; font-size: 18px; }
     .student-option { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 10px; cursor: pointer; background: var(--surface); font-size: 15px; transition: background 0.2s; }
     .student-option:hover { background: var(--surface-alt); }
     .student-option input { width: 18px; height: 18px; accent-color: var(--accent); }
 
-    /* Модалка виходу з повноекрану */
     .fs-prompt-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
     .fs-prompt-overlay.active { display: flex; }
     .fs-prompt-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
     .fs-prompt-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
     
-    /* Зелена кнопка повернення */
-    .btn-success {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-      font-weight: 600;
-      padding: 12px 24px;
-      font-size: 15px;
-    }
+    .btn-success { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; padding: 12px 24px; font-size: 15px; }
     .btn-success:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .score-big { font-size: 36px; font-weight: 800; color: var(--accent); margin: 16px 0; text-align: center; }
+    .summary-name { font-size: 20px; font-weight: 700; text-align: center; margin-top: 12px; }
+    .summary-label { font-size: 14px; color: var(--text-muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -87,19 +78,15 @@
   </header>
 
   <main class="container">
-    <!-- Список тестів -->
     <section id="testsListSection" class="card">
       <div class="card-header"><h1 class="card-title">Список тестів</h1></div>
       <div id="savedTestsList" class="test-list"></div>
     </section>
 
-    <!-- Введення імені -->
     <section id="studentIntroCard" class="card" style="display: none;">
       <div class="card-header"><h2 class="card-title" id="studentTestTitle">Тест</h2></div>
       <div class="notice">Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі (якщо увімкнено вчителем).</div>
-      
-      <!-- Окремі поля для імені та прізвища -->
-      <div class="name-row">
+      <div class="name-col">
         <div class="form-group">
           <label for="studentNameInput">Ім'я учня</label>
           <input type="text" id="studentNameInput" placeholder="Наприклад: Олег">
@@ -109,35 +96,37 @@
           <input type="text" id="studentSurnameInput" placeholder="Наприклад: Коваленко">
         </div>
       </div>
-      <div class="actions-row" style="margin-top: 20px;">
+      <div class="actions-row">
         <button type="button" class="primary" id="startAttemptBtn">Розпочати тестування</button>
         <button type="button" id="cancelStudentBtn">Повернутися до списку</button>
       </div>
     </section>
 
-    <!-- Проходження тесту (поетапно) -->
     <section id="studentQuizCard" class="card" style="display: none;">
-      <div class="card-header"><h2 class="card-title" id="activeQuizTitle">Тест</h2></div>
-      <div id="studentQuestionsContainer">
-        <!-- Сюди рендериться одне питання -->
+      <div class="card-header">
+        <h2 class="card-title" id="activeQuizTitle">Тест</h2>
+        <div id="questionsLeftBadge" class="questions-left" style="display: none;"></div>
       </div>
+      <div id="studentQuestionsContainer"></div>
       <div class="actions-row" style="margin-top: 20px;">
         <button type="button" class="primary" id="nextQuestionBtn">Далі</button>
         <button type="button" class="primary" id="submitAttemptBtn" style="display: none;">Завершити тест</button>
       </div>
     </section>
 
-    <!-- Результат -->
     <section id="studentSummaryCard" class="card" style="display: none;">
       <div class="card-header"><h2 class="card-title">Тест завершено</h2></div>
-      <div id="studentScoreSummary" class="notice"></div>
-      <div class="actions-row" id="summaryActions">
+      <div id="studentScoreSummary">
+        <div class="summary-name" id="summaryStudentName"></div>
+        <div class="summary-label">Ваш результат:</div>
+        <div class="score-big" id="summaryScore"></div>
+      </div>
+      <div class="actions-row" id="summaryActions" style="justify-content: center;">
         <button type="button" class="primary" id="backToListBtn">До списку тестів</button>
       </div>
     </section>
   </main>
 
-  <!-- Модалка повноекрану -->
   <div id="fullscreenExitModal" class="fs-prompt-overlay" aria-hidden="true">
     <div class="fs-prompt-box">
       <div class="fs-prompt-title">Ви вийшли з повноекранного режиму!</div>
@@ -154,11 +143,19 @@
     }
     function formatTimestamp(date = new Date()) {
       const pad = n => String(n).padStart(2, '0');
-      return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}.${String(date.getMilliseconds()).padStart(3, '0')}`;
+      return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
     }
     function formatDateTime(date = new Date()) {
       const pad = n => String(n).padStart(2, '0');
       return `${pad(date.getDate())}.${pad(date.getMonth()+1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    }
+
+    async function getIP() {
+      try {
+        const res = await fetch('https://api.ipify.org?format=json');
+        const data = await res.json();
+        return data.ip;
+      } catch { return ''; }
     }
 
     function loadStorage() {
@@ -180,7 +177,8 @@
         lastAction: state.activeAttempt.lastAction,
         status: state.activeAttempt.status,
         updatedAt: formatDateTime(),
-        clickHistory: state.activeAttempt.clickHistory
+        clickHistory: state.activeAttempt.clickHistory,
+        ip: state.activeAttempt.ip
       };
       localStorage.setItem(STORAGE_KEYS.LIVE, JSON.stringify(state.liveSessions));
     }
@@ -236,10 +234,6 @@
           <div class="link-box">
             <span class="link-text">${fullUrl}</span>
           </div>
-          <div class="test-meta" style="margin-top:6px;">
-            Режим: ${test.settings.fullscreen ? 'Повноекранний' : 'Звичайний'} | 
-            Кейлогер: ${test.settings.keylogger ? 'Увімкнено' : 'Вимкнено'}
-          </div>
         `;
 
         const copyBtn = document.createElement('button');
@@ -292,16 +286,15 @@
         studentName: '', studentSurname: '',
         startedAt: null, isRunning: false,
         status: 'очікує запуску',
-        currentQuestionIndex: 0, // Поточний індекс питання
+        currentQuestionIndex: 0,
         currentQuestionNumber: 1,
         currentQuestionText: test.questions[0]?.text || '',
         lastAction: 'Зайшов на сторінку тесту',
         violations: [], keyLogs: [], clickHistory: [], lastBlurTime: 0,
-        answers: {} // Зберігаємо відповіді: { questionId: [optionId1, ...] }
+        answers: {},
+        ip: ''
       };
     }
-
-    // ================= МОНІТОРИНГ =================
 
     function recordViolation(reason) {
       if (!state.activeAttempt || !state.activeAttempt.isRunning) return;
@@ -389,15 +382,15 @@
       if (req) req.call(el).catch(() => showFullscreenModal());
     }
 
-    // ================= ЛОГІКА ТЕСТУ =================
-
-    function startStudentQuiz() {
+    async function startStudentQuiz() {
       const name = document.getElementById('studentNameInput').value.trim();
       const surname = document.getElementById('studentSurnameInput').value.trim();
       if (!name || !surname) return alert('Заповніть ім\'я та прізвище.');
 
       enterFullscreen();
+      const ip = await getIP();
       const firstQ = state.activeAttempt.test.questions[0];
+      
       state.activeAttempt.studentName = name;
       state.activeAttempt.studentSurname = surname;
       state.activeAttempt.startedAt = formatDateTime();
@@ -407,11 +400,13 @@
       state.activeAttempt.currentQuestionNumber = 1;
       state.activeAttempt.currentQuestionText = firstQ?.text || '';
       state.activeAttempt.lastAction = 'Розпочав тест';
+      state.activeAttempt.ip = ip;
       syncLiveSession();
 
       document.getElementById('studentIntroCard').style.display = 'none';
       document.getElementById('studentQuizCard').style.display = 'block';
       document.getElementById('activeQuizTitle').textContent = state.activeAttempt.test.title;
+      document.getElementById('questionsLeftBadge').style.display = 'inline-block';
       
       renderSingleQuestion(0);
       updateQuizNavigation();
@@ -424,12 +419,18 @@
       const q = test.questions[index];
       
       container.innerHTML = `
-        <div class="question-progress">Питання ${index + 1} з ${test.questions.length}</div>
+        <div class="question-header">
+          <div class="question-progress">Питання ${index + 1} з ${test.questions.length}</div>
+        </div>
         <div class="student-question">
           <div class="student-q-title">${q.text}</div>
           <div id="optionsList_${q.id}"></div>
         </div>
       `;
+
+      const left = test.questions.length - (index + 1);
+      const badge = document.getElementById('questionsLeftBadge');
+      badge.textContent = left > 0 ? `Залишилось: ${left}` : `Останнє питання!`;
 
       const optionsList = document.getElementById(`optionsList_${q.id}`);
       const savedAnswers = state.activeAttempt.answers[q.id] || [];
@@ -467,7 +468,6 @@
     function updateQuizNavigation() {
       const test = state.activeAttempt.test;
       const isLast = state.activeAttempt.currentQuestionIndex === test.questions.length - 1;
-      
       document.getElementById('nextQuestionBtn').style.display = isLast ? 'none' : 'inline-block';
       document.getElementById('submitAttemptBtn').style.display = isLast ? 'inline-block' : 'none';
     }
@@ -482,7 +482,6 @@
         state.activeAttempt.currentQuestionText = test.questions[state.activeAttempt.currentQuestionIndex].text;
         state.activeAttempt.lastAction = `Перейшов до питання №${state.activeAttempt.currentQuestionNumber}`;
         syncLiveSession();
-        
         renderSingleQuestion(state.activeAttempt.currentQuestionIndex);
         updateQuizNavigation();
       }
@@ -500,10 +499,8 @@
       test.questions.forEach(q => {
         const selected = state.activeAttempt.answers[q.id] || [];
         const correct = q.options.filter(o => o.isCorrect).map(o => o.id);
-        
         const selectedSorted = [...selected].sort();
         const correctSorted = [...correct].sort();
-        
         if (selectedSorted.length === correctSorted.length && selectedSorted.every((v, i) => v === correctSorted[i])) {
           correctCount++;
         }
@@ -519,7 +516,8 @@
         startedAt: state.activeAttempt.startedAt, finishedAt: formatDateTime(),
         violations: state.activeAttempt.violations,
         keyLogs: state.activeAttempt.keyLogs,
-        clickHistory: state.activeAttempt.clickHistory
+        clickHistory: state.activeAttempt.clickHistory,
+        ip: state.activeAttempt.ip
       };
 
       state.results.unshift(result);
@@ -529,7 +527,9 @@
       document.getElementById('studentQuestionsContainer').innerHTML = '';
       document.getElementById('studentQuizCard').style.display = 'none';
       document.getElementById('studentSummaryCard').style.display = 'block';
-      document.getElementById('studentScoreSummary').textContent = `Учень: ${result.studentName}. Результат: ${correctCount} із ${total} (${percentage}%).`;
+      
+      document.getElementById('summaryStudentName').textContent = `${result.studentName}`;
+      document.getElementById('summaryScore').textContent = `${correctCount}/${total}`;
     }
 
     function checkDirectTestUrl() {
