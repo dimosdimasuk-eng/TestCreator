@@ -6,52 +6,39 @@
   <title>Створення тесту</title>
   <style>
     :root {
-      --bg: #f6f8f5; --surface: #ffffff; --surface-alt: #eef2ec;
-      --border: #cfd8cc; --text: #1c241b; --text-muted: #556353;
-      --accent: #2c6e3f; --accent-hover: #215430; --accent-text: #ffffff;
-      --danger: #b42318; --warning-bg: #fef3f2; --warning-border: #fecdca;
+      --bg: #f6f8f5; --surface: #ffffff; --surface-alt: #eef2ec; --border: #cfd8cc;
+      --text: #1c241b; --text-muted: #556353; --accent: #2c6e3f; --accent-hover: #215430;
+      --accent-text: #ffffff; --danger: #b42318; --warning-bg: #fef3f2; --warning-border: #fecdca;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
-    .topbar { background-color: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { font-size: 18px; font-weight: 700; }
     .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-link { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background-color: var(--surface); color: var(--text); }
-    .nav-link.active { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-    button, .btn { font-family: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background-color: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
-    button:hover, .btn:hover { background-color: var(--surface-alt); }
-    button.primary { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-    button.primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+    .nav-link { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .nav-link.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    button { font-family: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    button:hover { background: var(--surface-alt); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     button.danger { color: var(--danger); }
-    button.danger:hover { background-color: var(--warning-bg); border-color: var(--warning-border); }
-    
+    button.danger:hover { background: var(--warning-bg); border-color: var(--warning-border); }
     .container { max-width: 960px; margin: 28px auto; padding: 0 20px 60px; }
-    .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin-bottom: 20px; }
     .card-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .card-title { font-size: 17px; font-weight: 600; }
-    
     .form-group { margin-bottom: 16px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    input[type="text"], select { width: 100%; padding: 9px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background-color: var(--surface); color: var(--text); }
-    input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); }
-    
-    .question-builder-card { border: 1px solid var(--border); background-color: var(--surface-alt); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+    input[type="text"], select { width: 100%; padding: 9px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); }
+    .question-builder-card { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
     .question-top-row { display: grid; grid-template-columns: 1fr 220px auto; gap: 12px; align-items: end; margin-bottom: 14px; }
     .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .option-row { display: flex; align-items: center; gap: 10px; background-color: var(--surface); padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; }
-    .option-row input[type="checkbox"], .option-row input[type="radio"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .option-row { display: flex; align-items: center; gap: 10px; background: var(--surface); padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; }
     .option-row input[type="text"] { border: none; padding: 4px 6px; }
-    .option-row input[type="text"]:focus { outline: 1px solid var(--accent); }
-    
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .settings-row { display: flex; gap: 20px; margin-bottom: 16px; padding: 12px; background: var(--surface-alt); border-radius: 4px; border: 1px solid var(--border); }
-    .settings-row label { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; margin: 0; }
-    .settings-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-    
-    .welcome-screen { text-align: center; padding: 60px 20px; }
-    .welcome-screen h2 { font-size: 24px; margin-bottom: 20px; }
-    
-    @media (max-width: 768px) { .question-top-row { grid-template-columns: 1fr; } }
+    .settings-row { display: flex; flex-direction: column; gap: 10px; background: var(--surface-alt); padding: 14px; border-radius: 6px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .checkbox-label { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; cursor: pointer; margin: 0; }
+    .checkbox-label input { width: 16px; height: 16px; accent-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -65,33 +52,29 @@
   </header>
 
   <main class="container">
-    <!-- Екран вітання -->
-    <div id="welcomeScreen" class="card welcome-screen">
-      <h2>Створення нового тесту</h2>
-      <p style="color: var(--text-muted); margin-bottom: 24px;">Натисніть кнопку нижче, щоб налаштувати параметри та додати питання.</p>
-      <button type="button" class="primary" id="initCreateBtn" style="font-size: 16px; padding: 12px 24px;">Створити тест</button>
-    </div>
-
-    <!-- Форма створення тесту (прихована спочатку) -->
-    <div id="builderScreen" class="card" style="display: none;">
-      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
-        <h1 class="card-title">Новий тест</h1>
-        <button type="button" id="cancelBuilderBtn" style="font-size: 13px;">Скасувати</button>
-      </div>
+    <div class="card">
+      <div class="card-header"><h1 class="card-title">Новий тест</h1></div>
       
       <div class="form-group">
         <label for="testTitleInput">Назва тесту</label>
         <input type="text" id="testTitleInput" placeholder="Введіть назву тесту">
       </div>
 
+      <!-- НАЛАШТУВАННЯ ТЕСТУ -->
       <div class="settings-row">
-        <label><input type="checkbox" id="optFullscreen" checked> Повноекранний режим</label>
-        <label><input type="checkbox" id="optKeylogger" checked> Кейлогер (фіксація F11, Esc, Shift)</label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="settingFullscreen" checked>
+          Повноекранний режим (обов'язковий)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="settingKeylogger" checked>
+          Кейлогер та детекція виходу (F11, Esc, втрата фокусу)
+        </label>
       </div>
 
       <div id="questionsBuilderContainer"></div>
       
-      <div class="actions-row" style="margin-top: 20px;">
+      <div class="actions-row">
         <button type="button" id="addQuestionBtn">Додати питання</button>
         <button type="button" class="primary" id="saveTestBtn">Зберегти тест</button>
       </div>
@@ -99,241 +82,165 @@
   </main>
 
   <script>
+    // Використовуємо localStorage для сумісності, але структура готова для tests.json
+    const STORAGE_KEY = 'tc_tests_v5';
     const state = { tests: [], builderQuestions: [] };
 
-    function generateId(length = 16) {
-      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-      let result = '';
-      for (let i = 0; i < length; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
-      return result;
+    function generateId(len = 8) {
+      return Array.from({length: len}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
     }
-
     function formatDateTime(date = new Date()) {
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(date.getDate())}.${pad(date.getMonth()+1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
     }
 
-    function saveTestsToFile() {
-      // Зберігаємо в localStorage (для роботи без сервера)
-      localStorage.setItem('tc_tests_v5', JSON.stringify(state.tests));
-      
-      // Намагаємось зберегти у tests.json (якщо є бекенд)
-      fetch('tests.json', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(state.tests)
-      }).catch(() => console.log('Збережено локально (немає доступу до tests.json)'));
+    function loadTests() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        state.tests = raw ? JSON.parse(raw) : [];
+      } catch { state.tests = []; }
+    }
+    function saveTests() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tests));
     }
 
     function createEmptyQuestion() {
       return {
-        id: generateId(8),
-        text: '',
-        type: 'single',
-        options: [
-          { id: generateId(6), text: '', isCorrect: true },
-          { id: generateId(6), text: '', isCorrect: false }
-        ]
+        id: generateId(),
+        text: '', type: 'single',
+        options: [ { id: generateId(4), text: '', isCorrect: true }, { id: generateId(4), text: '', isCorrect: false } ]
       };
     }
 
     function resetBuilder() {
       document.getElementById('testTitleInput').value = '';
-      document.getElementById('optFullscreen').checked = true;
-      document.getElementById('optKeylogger').checked = true;
+      document.getElementById('settingFullscreen').checked = true;
+      document.getElementById('settingKeylogger').checked = true;
       state.builderQuestions = [createEmptyQuestion()];
       renderBuilderQuestions();
-    }
-
-    function showWelcomeScreen() {
-      document.getElementById('welcomeScreen').style.display = 'block';
-      document.getElementById('builderScreen').style.display = 'none';
-      resetBuilder();
-    }
-
-    function showBuilderScreen() {
-      document.getElementById('welcomeScreen').style.display = 'none';
-      document.getElementById('builderScreen').style.display = 'block';
     }
 
     function renderBuilderQuestions() {
       const container = document.getElementById('questionsBuilderContainer');
       container.innerHTML = '';
 
-      state.builderQuestions.forEach((question, qIndex) => {
-        const qCard = document.createElement('div');
-        qCard.className = 'question-builder-card';
+      state.builderQuestions.forEach((q, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-builder-card';
 
         const topRow = document.createElement('div');
         topRow.className = 'question-top-row';
 
         const textGroup = document.createElement('div');
-        const textLabel = document.createElement('label');
-        textLabel.textContent = `Питання ${qIndex + 1}`;
+        textGroup.innerHTML = `<label>Питання ${qIndex + 1}</label>`;
         const textInput = document.createElement('input');
-        textInput.type = 'text';
-        textInput.placeholder = 'Текст питання';
-        textInput.value = question.text;
-        textInput.addEventListener('input', (e) => { question.text = e.target.value; });
-        textGroup.appendChild(textLabel);
+        textInput.type = 'text'; textInput.placeholder = 'Текст питання'; textInput.value = q.text;
+        textInput.oninput = e => q.text = e.target.value;
         textGroup.appendChild(textInput);
 
         const typeGroup = document.createElement('div');
-        const typeLabel = document.createElement('label');
-        typeLabel.textContent = 'Тип відповіді';
+        typeGroup.innerHTML = `<label>Тип</label>`;
         const typeSelect = document.createElement('select');
-        const optSingle = document.createElement('option');
-        optSingle.value = 'single'; optSingle.textContent = 'Один правильний варіант';
-        const optMultiple = document.createElement('option');
-        optMultiple.value = 'multiple'; optMultiple.textContent = 'Кілька правильних варіантів';
-        typeSelect.appendChild(optSingle);
-        typeSelect.appendChild(optMultiple);
-        typeSelect.value = question.type;
-        typeSelect.addEventListener('change', (e) => {
-          question.type = e.target.value;
-          if (question.type === 'single') {
-            let foundFirst = false;
-            question.options.forEach((opt) => {
-              if (opt.isCorrect && !foundFirst) foundFirst = true;
-              else opt.isCorrect = false;
-            });
+        typeSelect.innerHTML = `<option value="single">Один варіант</option><option value="multiple">Кілька варіантів</option>`;
+        typeSelect.value = q.type;
+        typeSelect.onchange = e => {
+          q.type = e.target.value;
+          if (q.type === 'single') {
+            let found = false;
+            q.options.forEach(o => { if (o.isCorrect && !found) found = true; else o.isCorrect = false; });
           }
           renderBuilderQuestions();
-        });
-        typeGroup.appendChild(typeLabel);
+        };
         typeGroup.appendChild(typeSelect);
 
-        const removeQBtn = document.createElement('button');
-        removeQBtn.type = 'button';
-        removeQBtn.className = 'danger';
-        removeQBtn.textContent = 'Видалити';
-        removeQBtn.disabled = state.builderQuestions.length <= 1;
-        removeQBtn.addEventListener('click', () => {
-          state.builderQuestions.splice(qIndex, 1);
-          renderBuilderQuestions();
-        });
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button'; removeBtn.className = 'danger'; removeBtn.textContent = 'Видалити';
+        removeBtn.disabled = state.builderQuestions.length <= 1;
+        removeBtn.onclick = () => { state.builderQuestions.splice(qIndex, 1); renderBuilderQuestions(); };
 
-        topRow.appendChild(textGroup);
-        topRow.appendChild(typeGroup);
-        topRow.appendChild(removeQBtn);
-        qCard.appendChild(topRow);
-
-        const optionsLabel = document.createElement('label');
-        optionsLabel.textContent = 'Варіанти відповідей (позначте правильні)';
-        qCard.appendChild(optionsLabel);
+        topRow.append(textGroup, typeGroup, removeBtn);
+        card.appendChild(topRow);
 
         const optionsList = document.createElement('div');
         optionsList.className = 'options-list';
-
-        question.options.forEach((option, optIndex) => {
-          const optRow = document.createElement('div');
-          optRow.className = 'option-row';
+        q.options.forEach((opt, optIndex) => {
+          const row = document.createElement('div');
+          row.className = 'option-row';
 
           const marker = document.createElement('input');
-          marker.type = question.type === 'single' ? 'radio' : 'checkbox';
-          marker.name = `correct_${question.id}`;
-          marker.checked = option.isCorrect;
-          marker.addEventListener('change', () => {
-            if (question.type === 'single') {
-              question.options.forEach((o) => { o.isCorrect = o.id === option.id; });
-            } else {
-              option.isCorrect = marker.checked;
-            }
-          });
+          marker.type = q.type === 'single' ? 'radio' : 'checkbox';
+          marker.name = `correct_${q.id}`; marker.checked = opt.isCorrect;
+          marker.onchange = () => {
+            if (q.type === 'single') q.options.forEach(o => o.isCorrect = (o.id === opt.id));
+            else opt.isCorrect = marker.checked;
+          };
 
-          const optInput = document.createElement('input');
-          optInput.type = 'text';
-          optInput.placeholder = `Варіант ${optIndex + 1}`;
-          optInput.value = option.text;
-          optInput.addEventListener('input', (e) => { option.text = e.target.value; });
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.placeholder = `Варіант ${optIndex + 1}`; inp.value = opt.text;
+          inp.oninput = e => opt.text = e.target.value;
 
-          const removeOptBtn = document.createElement('button');
-          removeOptBtn.type = 'button';
-          removeOptBtn.className = 'danger';
-          removeOptBtn.textContent = 'Видалити';
-          removeOptBtn.disabled = question.options.length <= 2;
-          removeOptBtn.addEventListener('click', () => {
-            question.options.splice(optIndex, 1);
-            renderBuilderQuestions();
-          });
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'danger'; del.textContent = 'Видалити';
+          del.disabled = q.options.length <= 2;
+          del.onclick = () => { q.options.splice(optIndex, 1); renderBuilderQuestions(); };
 
-          optRow.appendChild(marker);
-          optRow.appendChild(optInput);
-          optRow.appendChild(removeOptBtn);
-          optionsList.appendChild(optRow);
+          row.append(marker, inp, del);
+          optionsList.appendChild(row);
         });
+        card.appendChild(optionsList);
 
-        qCard.appendChild(optionsList);
+        const addOpt = document.createElement('button');
+        addOpt.type = 'button'; addOpt.textContent = 'Додати варіант';
+        addOpt.onclick = () => { q.options.push({ id: generateId(4), text: '', isCorrect: false }); renderBuilderQuestions(); };
+        card.appendChild(addOpt);
 
-        const addOptBtn = document.createElement('button');
-        addOptBtn.type = 'button';
-        addOptBtn.textContent = 'Додати варіант';
-        addOptBtn.addEventListener('click', () => {
-          question.options.push({ id: generateId(6), text: '', isCorrect: false });
-          renderBuilderQuestions();
-        });
-
-        qCard.appendChild(addOptBtn);
-        container.appendChild(qCard);
+        container.appendChild(card);
       });
     }
 
     function handleSaveTest() {
       const title = document.getElementById('testTitleInput').value.trim();
-      if (!title) { alert('Введіть назву тесту.'); return; }
+      if (!title) return alert('Введіть назву тесту.');
 
       for (let i = 0; i < state.builderQuestions.length; i++) {
         const q = state.builderQuestions[i];
-        if (!q.text.trim()) { alert(`Заповніть текст питання №${i + 1}.`); return; }
-        const filledOptions = q.options.filter((o) => o.text.trim() !== '');
-        if (filledOptions.length < 2) { alert(`У питанні №${i + 1} має бути щонайменше два заповнені варіанти відповіді.`); return; }
-        if (!filledOptions.some((o) => o.isCorrect)) { alert(`Позначте хоча б один правильний варіант у питанні №${i + 1}.`); return; }
+        if (!q.text.trim()) return alert(`Заповніть питання №${i + 1}.`);
+        const filled = q.options.filter(o => o.text.trim());
+        if (filled.length < 2) return alert(`Питання №${i + 1}: мінімум 2 варіанти.`);
+        if (!filled.some(o => o.isCorrect)) return alert(`Питання №${i + 1}: оберіть правильний.`);
       }
 
-      const cleanQuestions = state.builderQuestions.map((q) => ({
+      const cleanQuestions = state.builderQuestions.map(q => ({
         id: q.id, text: q.text.trim(), type: q.type,
-        options: q.options.filter((o) => o.text.trim() !== '').map((o) => ({
-          id: o.id, text: o.text.trim(), isCorrect: Boolean(o.isCorrect)
-        }))
+        options: q.options.filter(o => o.text.trim()).map(o => ({ id: o.id, text: o.text.trim(), isCorrect: !!o.isCorrect }))
       }));
 
       const newTest = {
-        id: generateId(10),
-        slug: generateId(6), // Коротке посилання
+        id: generateId(),
+        slug: generateId(10), // Короткий slug для посилання
         title,
         createdAt: formatDateTime(),
         settings: {
-          fullscreen: document.getElementById('optFullscreen').checked,
-          keylogger: document.getElementById('optKeylogger').checked
+          fullscreen: document.getElementById('settingFullscreen').checked,
+          keylogger: document.getElementById('settingKeylogger').checked
         },
         questions: cleanQuestions
       };
 
       state.tests.unshift(newTest);
-      saveTestsToFile();
-      showWelcomeScreen();
+      saveTests();
+      resetBuilder();
       window.location.href = 'cnusok-testiv.html';
     }
 
-    // Ініціалізація
-    function init() {
-      try {
-        const rawTests = localStorage.getItem('tc_tests_v5');
-        if (rawTests) state.tests = JSON.parse(rawTests);
-      } catch(e) {}
-      
-      showWelcomeScreen();
+    loadTests();
+    resetBuilder();
 
-      document.getElementById('initCreateBtn').addEventListener('click', showBuilderScreen);
-      document.getElementById('cancelBuilderBtn').addEventListener('click', showWelcomeScreen);
-      document.getElementById('addQuestionBtn').addEventListener('click', () => {
-        state.builderQuestions.push(createEmptyQuestion());
-        renderBuilderQuestions();
-      });
-      document.getElementById('saveTestBtn').addEventListener('click', handleSaveTest);
-    }
-
-    init();
+    document.getElementById('addQuestionBtn').onclick = () => {
+      state.builderQuestions.push(createEmptyQuestion());
+      renderBuilderQuestions();
+    };
+    document.getElementById('saveTestBtn').onclick = handleSaveTest;
   </script>
 </body>
 </html>
