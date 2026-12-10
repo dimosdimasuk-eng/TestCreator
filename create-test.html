@@ -6,193 +6,52 @@
   <title>Створення тесту</title>
   <style>
     :root {
-      --bg: #f6f8f5;
-      --surface: #ffffff;
-      --surface-alt: #eef2ec;
-      --border: #cfd8cc;
-      --text: #1c241b;
-      --text-muted: #556353;
-      --accent: #2c6e3f;
-      --accent-hover: #215430;
-      --accent-text: #ffffff;
-      --danger: #b42318;
-      --warning-bg: #fef3f2;
-      --warning-border: #fecdca;
+      --bg: #f6f8f5; --surface: #ffffff; --surface-alt: #eef2ec;
+      --border: #cfd8cc; --text: #1c241b; --text-muted: #556353;
+      --accent: #2c6e3f; --accent-hover: #215430; --accent-text: #ffffff;
+      --danger: #b42318; --warning-bg: #fef3f2; --warning-border: #fecdca;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-
-    .topbar {
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    .topbar { background-color: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { font-size: 18px; font-weight: 700; }
-
     .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .nav-link {
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-    }
-
-    .nav-link.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    button:hover { background-color: var(--surface-alt); }
-
-    button.primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    button.primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
+    .nav-link { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background-color: var(--surface); color: var(--text); }
+    .nav-link.active { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    button, .btn { font-family: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background-color: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+    button:hover, .btn:hover { background-color: var(--surface-alt); }
+    button.primary { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    button.primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
     button.danger { color: var(--danger); }
-
-    button.danger:hover {
-      background-color: var(--warning-bg);
-      border-color: var(--warning-border);
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 28px auto;
-      padding: 0 20px 60px;
-    }
-
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 20px;
-    }
-
-    .card-header {
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    button.danger:hover { background-color: var(--warning-bg); border-color: var(--warning-border); }
+    
+    .container { max-width: 960px; margin: 28px auto; padding: 0 20px 60px; }
+    .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; }
+    .card-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .card-title { font-size: 17px; font-weight: 600; }
-
+    
     .form-group { margin-bottom: 16px; }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    input[type="text"], select {
-      width: 100%;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background-color: var(--surface);
-      color: var(--text);
-    }
-
-    input[type="text"]:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .question-builder-card {
-      border: 1px solid var(--border);
-      background-color: var(--surface-alt);
-      border-radius: 6px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .question-top-row {
-      display: grid;
-      grid-template-columns: 1fr 220px auto;
-      gap: 12px;
-      align-items: end;
-      margin-bottom: 14px;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .option-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--surface);
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
-
-    .option-row input[type="checkbox"],
-    .option-row input[type="radio"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .option-row input[type="text"] {
-      border: none;
-      padding: 4px 6px;
-    }
-
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"], select { width: 100%; padding: 9px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background-color: var(--surface); color: var(--text); }
+    input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); }
+    
+    .question-builder-card { border: 1px solid var(--border); background-color: var(--surface-alt); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+    .question-top-row { display: grid; grid-template-columns: 1fr 220px auto; gap: 12px; align-items: end; margin-bottom: 14px; }
+    .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .option-row { display: flex; align-items: center; gap: 10px; background-color: var(--surface); padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; }
+    .option-row input[type="checkbox"], .option-row input[type="radio"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .option-row input[type="text"] { border: none; padding: 4px 6px; }
     .option-row input[type="text"]:focus { outline: 1px solid var(--accent); }
-
+    
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    @media (max-width: 768px) {
-      .question-top-row { grid-template-columns: 1fr; }
-    }
+    .settings-row { display: flex; gap: 20px; margin-bottom: 16px; padding: 12px; background: var(--surface-alt); border-radius: 4px; border: 1px solid var(--border); }
+    .settings-row label { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; margin: 0; }
+    .settings-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    
+    .welcome-screen { text-align: center; padding: 60px 20px; }
+    .welcome-screen h2 { font-size: 24px; margin-bottom: 20px; }
+    
+    @media (max-width: 768px) { .question-top-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -206,24 +65,40 @@
   </header>
 
   <main class="container">
-    <div class="card">
-      <div class="card-header">
+    <!-- Екран вітання -->
+    <div id="welcomeScreen" class="card welcome-screen">
+      <h2>Створення нового тесту</h2>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">Натисніть кнопку нижче, щоб налаштувати параметри та додати питання.</p>
+      <button type="button" class="primary" id="initCreateBtn" style="font-size: 16px; padding: 12px 24px;">Створити тест</button>
+    </div>
+
+    <!-- Форма створення тесту (прихована спочатку) -->
+    <div id="builderScreen" class="card" style="display: none;">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
         <h1 class="card-title">Новий тест</h1>
+        <button type="button" id="cancelBuilderBtn" style="font-size: 13px;">Скасувати</button>
       </div>
+      
       <div class="form-group">
         <label for="testTitleInput">Назва тесту</label>
         <input type="text" id="testTitleInput" placeholder="Введіть назву тесту">
       </div>
+
+      <div class="settings-row">
+        <label><input type="checkbox" id="optFullscreen" checked> Повноекранний режим</label>
+        <label><input type="checkbox" id="optKeylogger" checked> Кейлогер (фіксація F11, Esc, Shift)</label>
+      </div>
+
       <div id="questionsBuilderContainer"></div>
-      <div class="actions-row">
+      
+      <div class="actions-row" style="margin-top: 20px;">
         <button type="button" id="addQuestionBtn">Додати питання</button>
-        <button type="button" class="primary" id="saveTestBtn">Зберегти тест та згенерувати посилання</button>
+        <button type="button" class="primary" id="saveTestBtn">Зберегти тест</button>
       </div>
     </div>
   </main>
 
   <script>
-    const STORAGE_KEYS = { TESTS: 'tc_tests_v5' };
     const state = { tests: [], builderQuestions: [] };
 
     function generateId(length = 16) {
@@ -238,15 +113,16 @@
       return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
     }
 
-    function loadTests() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.TESTS);
-        state.tests = raw ? JSON.parse(raw) : [];
-      } catch (e) { state.tests = []; }
-    }
-
-    function saveTests() {
-      localStorage.setItem(STORAGE_KEYS.TESTS, JSON.stringify(state.tests));
+    function saveTestsToFile() {
+      // Зберігаємо в localStorage (для роботи без сервера)
+      localStorage.setItem('tc_tests_v5', JSON.stringify(state.tests));
+      
+      // Намагаємось зберегти у tests.json (якщо є бекенд)
+      fetch('tests.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state.tests)
+      }).catch(() => console.log('Збережено локально (немає доступу до tests.json)'));
     }
 
     function createEmptyQuestion() {
@@ -263,8 +139,21 @@
 
     function resetBuilder() {
       document.getElementById('testTitleInput').value = '';
+      document.getElementById('optFullscreen').checked = true;
+      document.getElementById('optKeylogger').checked = true;
       state.builderQuestions = [createEmptyQuestion()];
       renderBuilderQuestions();
+    }
+
+    function showWelcomeScreen() {
+      document.getElementById('welcomeScreen').style.display = 'block';
+      document.getElementById('builderScreen').style.display = 'none';
+      resetBuilder();
+    }
+
+    function showBuilderScreen() {
+      document.getElementById('welcomeScreen').style.display = 'none';
+      document.getElementById('builderScreen').style.display = 'block';
     }
 
     function renderBuilderQuestions() {
@@ -317,7 +206,7 @@
         const removeQBtn = document.createElement('button');
         removeQBtn.type = 'button';
         removeQBtn.className = 'danger';
-        removeQBtn.textContent = 'Видалити питання';
+        removeQBtn.textContent = 'Видалити';
         removeQBtn.disabled = state.builderQuestions.length <= 1;
         removeQBtn.addEventListener('click', () => {
           state.builderQuestions.splice(qIndex, 1);
@@ -402,31 +291,49 @@
       }
 
       const cleanQuestions = state.builderQuestions.map((q) => ({
-        id: q.id,
-        text: q.text.trim(),
-        type: q.type,
+        id: q.id, text: q.text.trim(), type: q.type,
         options: q.options.filter((o) => o.text.trim() !== '').map((o) => ({
           id: o.id, text: o.text.trim(), isCorrect: Boolean(o.isCorrect)
         }))
       }));
 
-      const newTest = { id: generateId(10), slug: generateId(16), title, createdAt: formatDateTime(), questions: cleanQuestions };
+      const newTest = {
+        id: generateId(10),
+        slug: generateId(6), // Коротке посилання
+        title,
+        createdAt: formatDateTime(),
+        settings: {
+          fullscreen: document.getElementById('optFullscreen').checked,
+          keylogger: document.getElementById('optKeylogger').checked
+        },
+        questions: cleanQuestions
+      };
 
       state.tests.unshift(newTest);
-      saveTests();
-      resetBuilder();
+      saveTestsToFile();
+      showWelcomeScreen();
       window.location.href = 'cnusok-testiv.html';
     }
 
-    loadTests();
-    resetBuilder();
+    // Ініціалізація
+    function init() {
+      try {
+        const rawTests = localStorage.getItem('tc_tests_v5');
+        if (rawTests) state.tests = JSON.parse(rawTests);
+      } catch(e) {}
+      
+      showWelcomeScreen();
 
-    document.getElementById('addQuestionBtn').addEventListener('click', () => {
-      state.builderQuestions.push(createEmptyQuestion());
-      renderBuilderQuestions();
-    });
+      document.getElementById('initCreateBtn').addEventListener('click', showBuilderScreen);
+      document.getElementById('cancelBuilderBtn').addEventListener('click', showWelcomeScreen);
+      document.getElementById('addQuestionBtn').addEventListener('click', () => {
+        state.builderQuestions.push(createEmptyQuestion());
+        renderBuilderQuestions();
+      });
+      document.getElementById('saveTestBtn').addEventListener('click', handleSaveTest);
+    }
 
-    document.getElementById('saveTestBtn').addEventListener('click', handleSaveTest);
+    init();
   </script>
 </body>
 </html>
