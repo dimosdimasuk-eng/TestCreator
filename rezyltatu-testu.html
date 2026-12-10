@@ -79,7 +79,7 @@
     const countryCache = {};
 
     function getFlagEmoji(countryCode) {
-      if (!countryCode || countryCode.length !== 2) return '🌐';
+      if (!countryCode || countryCode.length !== 2) return '';
       const codePoints = countryCode.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0));
       return String.fromCodePoint(...codePoints);
     }
