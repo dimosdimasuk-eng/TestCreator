@@ -125,7 +125,7 @@
             
             <div class="test-item">
                 <div class="test-info">
-                    <h3>Назва тесту</h3>
+                    <h3>Тест</h3>
                     <p>Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі.</p>
                     <div class="student-input">
                         <input type="text" placeholder="Ім'я та прізвище учня" id="studentName">
@@ -143,7 +143,6 @@
                 alert('Будь ласка, введіть ім\'я та прізвище учня');
                 return;
             }
-            // Тут можна додати логіку для відкриття тесту
             window.location.href = 'test-taking.html?student=' + encodeURIComponent(studentName);
         }
     </script>
