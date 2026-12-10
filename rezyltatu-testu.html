@@ -79,7 +79,7 @@
     const countryCache = {};
 
     function getFlagEmoji(countryCode) {
-      if (!countryCode || countryCode.length !== 2) return '';
+      if (!countryCode || countryCode.length !== 2) return '🌐';
       const codePoints = countryCode.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0));
       return String.fromCodePoint(...codePoints);
     }
@@ -145,7 +145,7 @@
 
         card.innerHTML = `
           <div class="live-title">Учень: ${session.studentName} - Тест: ${session.testTitle}</div>
-          <div class="live-line">Поточне питання: №${session.currentQuestionNumber} із ${session.totalQuestions} (${session.currentQuestionText})</div>
+          <div class="live-line">Поточне питання: ${session.currentQuestionNumber} із ${session.totalQuestions} (${session.currentQuestionText})</div>
           <div class="live-line">Остання дія: ${session.lastAction}</div>
           ${ipDisplay}
           <div class="test-meta">Оновлено: ${formatTimeShort(session.updatedAt)}</div>
@@ -159,7 +159,7 @@
             const tr = document.createElement('tr');
             tr.innerHTML = `
               <td>${formatTimeShort(item.timestamp)}</td>
-              <td>№${item.questionNumber}: ${item.questionText}</td>
+              <td>${item.questionNumber}: ${item.questionText}</td>
               <td>${item.selected ? `Обрав: ${item.optionText}` : `Зняв вибір: ${item.optionText}`}</td>
             `;
             tbody.appendChild(tr);
@@ -232,7 +232,7 @@
         } else {
           let rows = '';
           res.clickHistory.forEach(c => {
-            rows += `<tr><td>${formatTimeShort(c.timestamp)}</td><td>№${c.questionNumber}: ${c.questionText}</td><td>${c.selected ? `Обрав: ${c.optionText}` : `Зняв вибір: ${c.optionText}`}</td></tr>`;
+            rows += `<tr><td>${formatTimeShort(c.timestamp)}</td><td>${c.questionNumber}: ${c.questionText}</td><td>${c.selected ? `Обрав: ${c.optionText}` : `Зняв вибір: ${c.optionText}`}</td></tr>`;
           });
           details.innerHTML += `<table><thead><tr><th>Час</th><th>Питання</th><th>Куди натиснув</th></tr></thead><tbody>${rows}</tbody></table>`;
         }
@@ -243,7 +243,8 @@
         } else {
           let rows = '';
           res.violations.forEach(v => {
-            const qLabel = v.questionNumber ? `Питання ${v.questionNumber}` : 'Невідомо';
+            // Якщо номер питання є - виводимо його, якщо ні - ставимо прочерк
+            const qLabel = v.questionNumber ? `${v.questionNumber}` : '-';
             rows += `<tr><td>${formatTimeShort(v.timestamp)}</td><td>${qLabel}</td><td>${v.reason}</td></tr>`;
           });
           details.innerHTML += `<table><thead><tr><th>Час</th><th>Питання</th><th>Подія</th></tr></thead><tbody>${rows}</tbody></table>`;
