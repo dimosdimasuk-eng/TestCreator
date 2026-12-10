@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Створення тесту</title>
+  <title>Результати тесту</title>
   <style>
     :root {
       --bg: #f6f8f5; --surface: #ffffff; --surface-alt: #eef2ec; --border: #cfd8cc;
@@ -11,7 +11,7 @@
       --accent-text: #ffffff; --danger: #b42318; --warning-bg: #fef3f2; --warning-border: #fecdca;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
     .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { font-size: 18px; font-weight: 700; }
     .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -19,254 +19,268 @@
     .nav-link.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
     button { font-family: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
     button:hover { background: var(--surface-alt); }
-    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-    button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     button.danger { color: var(--danger); }
     button.danger:hover { background: var(--warning-bg); border-color: var(--warning-border); }
     .container { max-width: 960px; margin: 28px auto; padding: 0 20px 60px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin-bottom: 20px; }
-    .card-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
     .card-title { font-size: 17px; font-weight: 600; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    input[type="text"], input[type="number"], select { width: 100%; padding: 9px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); }
-    .question-builder-card { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
-    .question-top-row { display: grid; grid-template-columns: 1fr 220px auto; gap: 12px; align-items: end; margin-bottom: 14px; }
-    .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .option-row { display: flex; align-items: center; gap: 10px; background: var(--surface); padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; }
-    .option-row input[type="text"] { border: none; padding: 4px 6px; }
-    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-    
-    .settings-section { margin-top: 20px; padding: 16px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 6px; }
-    .settings-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
-    .settings-row { display: flex; flex-direction: column; gap: 10px; }
-    .checkbox-label { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; cursor: pointer; margin: 0; }
-    .checkbox-label input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .live-card { border: 1px solid var(--accent); background: var(--surface-alt); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; }
+    .live-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+    .live-line { font-size: 13px; margin-top: 3px; }
+    .test-meta { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { display: inline-block; padding: 2px 8px; font-size: 12px; font-weight: 600; border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .badge.alert { background: var(--warning-bg); border-color: var(--warning-border); color: var(--danger); }
+    .result-details { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .sub-heading { font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 10px; border: 1px solid var(--border); }
+    th { background: var(--surface-alt); font-weight: 600; }
+    .table-scroll { max-height: 220px; overflow-y: auto; border: 1px solid var(--border); margin-top: 8px; }
+    .table-scroll table { margin-top: 0; }
+    .table-scroll th { position: sticky; top: 0; }
+    .empty-state { color: var(--text-muted); font-size: 14px; padding: 12px 0; }
+    .ip-country { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .flag-icon { font-size: 16px; }
+    .big-score { font-size: 32px; font-weight: 800; color: var(--accent); margin-top: 8px; }
+    .name-stack { display: flex; flex-direction: column; gap: 2px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">Конструктор тестів</div>
     <nav class="nav-links">
-      <a href="create-test.html" class="nav-link active">Конструктор</a>
+      <a href="create-test.html" class="nav-link">Конструктор</a>
       <a href="cnusok-testiv.html" class="nav-link">Список тестів</a>
-      <a href="rezyltatu-testu.html" class="nav-link">Результати тесту</a>
+      <a href="rezyltatu-testu.html" class="nav-link active">Результати тесту</a>
     </nav>
   </header>
 
   <main class="container">
-    <div class="card">
-      <div class="card-header"><h1 class="card-title">Новий тест</h1></div>
-      
-      <div class="form-group">
-        <label for="testTitleInput">Назва тесту</label>
-        <input type="text" id="testTitleInput" placeholder="Назва тесту">
+    <section class="card">
+      <div class="card-header">
+        <h1 class="card-title">Активні учні в тесті зараз</h1>
       </div>
+      <div id="liveStudentsContainer"></div>
+    </section>
 
-      <div class="form-group">
-        <label for="testMaxScore">бали</label>
-        <input type="number" id="testMaxScore" value="12" min="1" max="100">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Завершені результати та контроль</h2>
+        <button type="button" class="danger" id="clearResultsBtn">Очистити всі результати</button>
       </div>
-
-      <div id="questionsBuilderContainer"></div>
-
-      <div class="settings-section">
-        <div class="settings-title">Налаштування тесту</div>
-        <div class="settings-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="settingFullscreen" checked>
-            Повноекранний режим
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" id="settingKeylogger" checked>
-            кейлогер
-          </label>
-        </div>
-      </div>
-
-      <div class="actions-row">
-        <button type="button" id="addQuestionBtn">Додати питання</button>
-        <button type="button" class="primary" id="saveTestBtn">Створити тест</button>
-      </div>
-    </div>
+      <div id="resultsContainer"></div>
+    </section>
   </main>
 
   <script>
-    const STORAGE_KEY = 'tc_tests_v5';
-    const state = { tests: [], builderQuestions: [] };
+    const STORAGE_KEYS = { RESULTS: 'tc_results_v5', LIVE: 'tc_live_sessions_v5' };
+    const countryCache = {};
 
-    function generateId(len = 8) {
-      return Array.from({length: len}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
-    }
-    function formatDateTime(date = new Date()) {
-      const pad = n => String(n).padStart(2, '0');
-      return `${pad(date.getDate())}.${pad(date.getMonth()+1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    function getFlagEmoji(countryCode) {
+      if (!countryCode || countryCode.length !== 2) return '🌐';
+      const codePoints = countryCode.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0));
+      return String.fromCodePoint(...codePoints);
     }
 
-    function loadTests() {
+    function getCountryName(code) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        state.tests = raw ? JSON.parse(raw) : [];
-      } catch { state.tests = []; }
-    }
-    function saveTests() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tests));
+        return new Intl.DisplayNames(['uk'], { type: 'region' }).of(code) || code;
+      } catch { return code; }
     }
 
-    function downloadTestsJson() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.tests, null, 2));
-      const downloadAnchorNode = document.createElement('a');
-      downloadAnchorNode.setAttribute("href", dataStr);
-      downloadAnchorNode.setAttribute("download", "tests.json");
-      document.body.appendChild(downloadAnchorNode);
-      downloadAnchorNode.click();
-      downloadAnchorNode.remove();
+    async function fetchIpInfo(ip) {
+      if (countryCache[ip]) return countryCache[ip];
+      try {
+        const res = await fetch(`https://ipapi.co/${ip}/json/`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const result = {
+          countryCode: data.country_code || '',
+          countryName: data.country_name || '',
+          flag: getFlagEmoji(data.country_code)
+        };
+        countryCache[ip] = result;
+        return result;
+      } catch {
+        return { countryCode: '', countryName: 'Невідомо', flag: '🌐' };
+      }
     }
 
-    function createEmptyQuestion() {
-      return {
-        id: generateId(),
-        text: '', type: 'single',
-        options: [ { id: generateId(4), text: '', isCorrect: true }, { id: generateId(4), text: '', isCorrect: false } ]
-      };
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
     }
 
-    function resetBuilder() {
-      document.getElementById('testTitleInput').value = '';
-      document.getElementById('testMaxScore').value = '12'; // За замовчуванням 12
-      document.getElementById('settingFullscreen').checked = true;
-      document.getElementById('settingKeylogger').checked = true;
-      state.builderQuestions = [createEmptyQuestion()];
-      renderBuilderQuestions();
+    function formatTimeShort(ts) {
+      if (!ts) return '';
+      const match = ts.match(/(\d{2}:\d{2})/);
+      return match ? match[1] : ts;
     }
 
-    function renderBuilderQuestions() {
-      const container = document.getElementById('questionsBuilderContainer');
+    async function renderLiveStudents() {
+      const container = document.getElementById('liveStudentsContainer');
       container.innerHTML = '';
 
-      state.builderQuestions.forEach((q, qIndex) => {
-        const card = document.createElement('div');
-        card.className = 'question-builder-card';
+      const liveSessions = readJson(STORAGE_KEYS.LIVE, {});
+      const list = Object.values(liveSessions);
 
-        const topRow = document.createElement('div');
-        topRow.className = 'question-top-row';
-
-        const textGroup = document.createElement('div');
-        textGroup.innerHTML = `<label>Питання ${qIndex + 1}</label>`;
-        const textInput = document.createElement('input');
-        textInput.type = 'text'; textInput.placeholder = 'Текст питання'; textInput.value = q.text;
-        textInput.oninput = e => q.text = e.target.value;
-        textGroup.appendChild(textInput);
-
-        const typeGroup = document.createElement('div');
-        typeGroup.innerHTML = `<label>Тип</label>`;
-        const typeSelect = document.createElement('select');
-        typeSelect.innerHTML = `<option value="single">Один варіант</option><option value="multiple">Кілька варіантів</option>`;
-        typeSelect.value = q.type;
-        typeSelect.onchange = e => {
-          q.type = e.target.value;
-          if (q.type === 'single') {
-            let found = false;
-            q.options.forEach(o => { if (o.isCorrect && !found) found = true; else o.isCorrect = false; });
-          }
-          renderBuilderQuestions();
-        };
-        typeGroup.appendChild(typeSelect);
-
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button'; removeBtn.className = 'danger'; removeBtn.textContent = 'Видалити';
-        removeBtn.disabled = state.builderQuestions.length <= 1;
-        removeBtn.onclick = () => { state.builderQuestions.splice(qIndex, 1); renderBuilderQuestions(); };
-
-        topRow.append(textGroup, typeGroup, removeBtn);
-        card.appendChild(topRow);
-
-        const optionsList = document.createElement('div');
-        optionsList.className = 'options-list';
-        q.options.forEach((opt, optIndex) => {
-          const row = document.createElement('div');
-          row.className = 'option-row';
-
-          const marker = document.createElement('input');
-          marker.type = q.type === 'single' ? 'radio' : 'checkbox';
-          marker.name = `correct_${q.id}`; marker.checked = opt.isCorrect;
-          marker.onchange = () => {
-            if (q.type === 'single') q.options.forEach(o => o.isCorrect = (o.id === opt.id));
-            else opt.isCorrect = marker.checked;
-          };
-
-          const inp = document.createElement('input');
-          inp.type = 'text'; inp.placeholder = `Варіант ${optIndex + 1}`; inp.value = opt.text;
-          inp.oninput = e => opt.text = e.target.value;
-
-          const del = document.createElement('button');
-          del.type = 'button'; del.className = 'danger'; del.textContent = 'Видалити';
-          del.disabled = q.options.length <= 2;
-          del.onclick = () => { q.options.splice(optIndex, 1); renderBuilderQuestions(); };
-
-          row.append(marker, inp, del);
-          optionsList.appendChild(row);
-        });
-        card.appendChild(optionsList);
-
-        const addOpt = document.createElement('button');
-        addOpt.type = 'button'; addOpt.textContent = 'Додати варіант';
-        addOpt.onclick = () => { q.options.push({ id: generateId(4), text: '', isCorrect: false }); renderBuilderQuestions(); };
-        card.appendChild(addOpt);
-
-        container.appendChild(card);
-      });
-    }
-
-    function handleSaveTest() {
-      const title = document.getElementById('testTitleInput').value.trim();
-      if (!title) return alert('Введіть назву тесту.');
-
-      const maxScore = parseInt(document.getElementById('testMaxScore').value) || 12;
-      if (maxScore < 1 || maxScore > 100) return alert('Максимальний бал має бути від 1 до 100.');
-
-      for (let i = 0; i < state.builderQuestions.length; i++) {
-        const q = state.builderQuestions[i];
-        if (!q.text.trim()) return alert(`Заповніть питання №${i + 1}.`);
-        const filled = q.options.filter(o => o.text.trim());
-        if (filled.length < 2) return alert(`Питання №${i + 1}: мінімум 2 варіанти.`);
-        if (!filled.some(o => o.isCorrect)) return alert(`Питання №${i + 1}: оберіть правильний.`);
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">Зараз ніхто не проходить тест.</div>';
+        return;
       }
 
-      const cleanQuestions = state.builderQuestions.map(q => ({
-        id: q.id, text: q.text.trim(), type: q.type,
-        options: q.options.filter(o => o.text.trim()).map(o => ({ id: o.id, text: o.text.trim(), isCorrect: !!o.isCorrect }))
-      }));
+      for (const session of list) {
+        const card = document.createElement('div');
+        card.className = 'live-card';
 
-      const newTest = {
-        id: generateId(),
-        slug: generateId(10),
-        title,
-        maxScore: maxScore,
-        createdAt: formatDateTime(),
-        settings: {
-          fullscreen: document.getElementById('settingFullscreen').checked,
-          keylogger: document.getElementById('settingKeylogger').checked
-        },
-        questions: cleanQuestions
-      };
+        let ipDisplay = '';
+        if (session.ip) {
+          const info = await fetchIpInfo(session.ip);
+          ipDisplay = `<div class="ip-country"><span class="flag-icon">${info.flag}</span> IP: ${session.ip} (${info.countryName})</div>`;
+        }
 
-      state.tests.unshift(newTest);
-      saveTests();
-      downloadTestsJson();
-      
-      resetBuilder();
-      window.location.href = 'cnusok-testiv.html';
+        card.innerHTML = `
+          <div class="live-title">Учень: ${session.studentName} - Тест: ${session.testTitle}</div>
+          <div class="live-line">Поточне питання: №${session.currentQuestionNumber} із ${session.totalQuestions} (${session.currentQuestionText})</div>
+          <div class="live-line">Остання дія: ${session.lastAction}</div>
+          ${ipDisplay}
+          <div class="test-meta">Оновлено: ${formatTimeShort(session.updatedAt)}</div>
+        `;
+
+        if (Array.isArray(session.clickHistory) && session.clickHistory.length > 0) {
+          const table = document.createElement('table');
+          table.innerHTML = '<thead><tr><th>Час</th><th>Питання</th><th>Куди натиснув</th></tr></thead>';
+          const tbody = document.createElement('tbody');
+          session.clickHistory.slice().reverse().forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${formatTimeShort(item.timestamp)}</td>
+              <td>№${item.questionNumber}: ${item.questionText}</td>
+              <td>${item.selected ? `Обрав: ${item.optionText}` : `Зняв вибір: ${item.optionText}`}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          card.appendChild(table);
+        }
+
+        container.appendChild(card);
+      }
     }
 
-    loadTests();
-    resetBuilder();
+    async function renderResults() {
+      const container = document.getElementById('resultsContainer');
+      container.innerHTML = '';
 
-    document.getElementById('addQuestionBtn').onclick = () => {
-      state.builderQuestions.push(createEmptyQuestion());
-      renderBuilderQuestions();
-    };
-    document.getElementById('saveTestBtn').onclick = handleSaveTest;
+      const results = readJson(STORAGE_KEYS.RESULTS, []);
+
+      if (results.length === 0) {
+        container.innerHTML = '<div class="empty-state">Завершених результатів поки немає.</div>';
+        return;
+      }
+
+      for (const res of results) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.marginBottom = '16px';
+
+        let ipDisplay = '';
+        if (res.ip) {
+          const info = await fetchIpInfo(res.ip);
+          ipDisplay = `<div class="ip-country"><span class="flag-icon">${info.flag}</span> IP: ${res.ip} (${info.countryName})</div>`;
+        }
+
+        const header = document.createElement('div');
+        header.className = 'card-header';
+        
+        const nameParts = res.studentName.split(' ');
+        const firstName = nameParts[0] || '';
+        const lastName = nameParts.slice(1).join(' ') || '';
+
+        header.innerHTML = `
+          <div>
+            <div class="name-stack">
+              <span style="font-weight:600; font-size:15px;">${firstName}</span>
+              <span style="font-weight:600; font-size:15px;">${lastName}</span>
+            </div>
+            <div class="test-meta">Початок: ${formatTimeShort(res.startedAt)} | Завершення: ${formatTimeShort(res.finishedAt)}</div>
+            ${ipDisplay}
+          </div>
+          <div class="actions-row">
+            <span class="badge">Бал: ${res.score}/${res.total}</span>
+            <span class="badge ${res.violations.length > 0 ? 'alert' : ''}">Події контролю: ${res.violations.length}</span>
+            <span class="badge">Натискань клавіш: ${res.keyLogs.length}</span>
+          </div>
+        `;
+        card.appendChild(header);
+
+        const bigScore = document.createElement('div');
+        bigScore.className = 'big-score';
+        bigScore.textContent = `${res.score}/${res.total}`;
+        card.appendChild(bigScore);
+
+        const details = document.createElement('div');
+        details.className = 'result-details';
+
+        details.innerHTML += `<div class="sub-heading">Історія натискань по питаннях та варіантах</div>`;
+        if (!Array.isArray(res.clickHistory) || res.clickHistory.length === 0) {
+          details.innerHTML += `<div class="test-meta">Натискань варіантів не зафіксовано.</div>`;
+        } else {
+          let rows = '';
+          res.clickHistory.forEach(c => {
+            rows += `<tr><td>${formatTimeShort(c.timestamp)}</td><td>№${c.questionNumber}: ${c.questionText}</td><td>${c.selected ? `Обрав: ${c.optionText}` : `Зняв вибір: ${c.optionText}`}</td></tr>`;
+          });
+          details.innerHTML += `<table><thead><tr><th>Час</th><th>Питання</th><th>Куди натиснув</th></tr></thead><tbody>${rows}</tbody></table>`;
+        }
+
+        details.innerHTML += `<div class="sub-heading">Зафіксовані виходи, повноекранний режим та події контролю</div>`;
+        if (res.violations.length === 0) {
+          details.innerHTML += `<div class="test-meta">Порушень не зафіксовано.</div>`;
+        } else {
+          let rows = '';
+          res.violations.forEach(v => {
+            const qLabel = v.questionNumber ? `Питання ${v.questionNumber}` : 'Невідомо';
+            rows += `<tr><td>${formatTimeShort(v.timestamp)}</td><td>${qLabel}</td><td>${v.reason}</td></tr>`;
+          });
+          details.innerHTML += `<table><thead><tr><th>Час</th><th>Питання</th><th>Подія</th></tr></thead><tbody>${rows}</tbody></table>`;
+        }
+
+        details.innerHTML += `<div class="sub-heading">Журнал натиснутих клавіш</div>`;
+        if (res.keyLogs.length === 0) {
+          details.innerHTML += `<div class="test-meta">Натискань клавіш не зафіксовано.</div>`;
+        } else {
+          let rows = '';
+          res.keyLogs.forEach(k => {
+            rows += `<tr><td>${formatTimeShort(k.timestamp)}</td><td>${k.key === ' ' ? 'Space' : k.key}</td><td>${k.code}</td></tr>`;
+          });
+          details.innerHTML += `<div class="table-scroll"><table><thead><tr><th>Час</th><th>Клавіша (key)</th><th>Код (code)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+
+        card.appendChild(details);
+        container.appendChild(card);
+      }
+    }
+
+    function refreshAll() {
+      renderLiveStudents();
+      renderResults();
+    }
+
+    refreshAll();
+
+    document.getElementById('clearResultsBtn').addEventListener('click', () => {
+      if (confirm('Видалити всі збережені результати учнів?')) {
+        localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify([]));
+        renderResults();
+      }
+    });
+
+    window.addEventListener('storage', refreshAll);
+    setInterval(renderLiveStudents, 1000);
   </script>
 </body>
 </html>
