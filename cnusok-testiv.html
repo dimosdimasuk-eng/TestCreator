@@ -36,35 +36,27 @@
     .link-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; background: var(--surface-alt); padding: 8px 10px; border-radius: 4px; border: 1px solid var(--border); font-family: monospace; font-size: 13px; }
     .link-text { word-break: break-all; }
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    
-    /* Ім'я та прізвище в стовпчик */
     .name-col { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
     .form-group { margin-bottom: 0; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     input[type="text"] { width: 100%; padding: 9px 12px; font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); }
     .notice { padding: 12px 14px; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 4px; font-size: 14px; margin-bottom: 16px; }
-    
     .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .question-progress { font-size: 14px; color: var(--text-muted); font-weight: 600; }
     .questions-left { font-size: 14px; color: var(--accent); font-weight: 700; background: var(--surface-alt); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--accent); }
-    
     .student-question { margin-bottom: 20px; }
     .student-q-title { font-weight: 600; margin-bottom: 16px; font-size: 18px; }
     .student-option { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 10px; cursor: pointer; background: var(--surface); font-size: 15px; transition: background 0.2s; }
     .student-option:hover { background: var(--surface-alt); }
     .student-option input { width: 18px; height: 18px; accent-color: var(--accent); }
-
     .fs-prompt-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
     .fs-prompt-overlay.active { display: flex; }
     .fs-prompt-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
     .fs-prompt-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
-    
     .btn-success { background-color: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; padding: 12px 24px; font-size: 15px; }
     .btn-success:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
-
-    .score-big { font-size: 36px; font-weight: 800; color: var(--accent); margin: 16px 0; text-align: center; }
+    .score-big { font-size: 48px; font-weight: 800; color: var(--accent); margin: 24px 0; text-align: center; }
     .summary-name { font-size: 20px; font-weight: 700; text-align: center; margin-top: 12px; }
-    .summary-label { font-size: 14px; color: var(--text-muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -85,15 +77,15 @@
 
     <section id="studentIntroCard" class="card" style="display: none;">
       <div class="card-header"><h2 class="card-title" id="studentTestTitle">Тест</h2></div>
-      <div class="notice">Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі (якщо увімкнено вчителем).</div>
+      <div class="notice">Після натискання кнопки "Розпочати тестування" тест відкриється у повноекранному режимі (якщо увімкнено вчителем).</div>
       <div class="name-col">
         <div class="form-group">
-          <label for="studentNameInput">Ім'я учня</label>
-          <input type="text" id="studentNameInput" placeholder="Наприклад: Олег">
+          <label for="studentNameInput">Ім'я</label>
+          <input type="text" id="studentNameInput" placeholder="">
         </div>
         <div class="form-group">
-          <label for="studentSurnameInput">Прізвище учня</label>
-          <input type="text" id="studentSurnameInput" placeholder="Наприклад: Коваленко">
+          <label for="studentSurnameInput">Прізвище</label>
+          <input type="text" id="studentSurnameInput" placeholder="">
         </div>
       </div>
       <div class="actions-row">
@@ -118,7 +110,6 @@
       <div class="card-header"><h2 class="card-title">Тест завершено</h2></div>
       <div id="studentScoreSummary">
         <div class="summary-name" id="summaryStudentName"></div>
-        <div class="summary-label">Ваш результат:</div>
         <div class="score-big" id="summaryScore"></div>
       </div>
       <div class="actions-row" id="summaryActions" style="justify-content: center;">
@@ -196,7 +187,7 @@
       const qNumber = qIndex + 1;
       state.activeAttempt.currentQuestionNumber = qNumber;
       state.activeAttempt.currentQuestionText = questionText;
-      state.activeAttempt.lastAction = isChecked ? `Обрав: ${optionText} (Питання №${qNumber})` : `Зняв: ${optionText} (Питання №${qNumber})`;
+      state.activeAttempt.lastAction = isChecked ? `Обрав: ${optionText} (Питання ${qNumber})` : `Зняв: ${optionText} (Питання ${qNumber})`;
       state.activeAttempt.clickHistory.push({ timestamp: time, questionNumber: qNumber, questionText, optionText, selected: isChecked });
       syncLiveSession();
     }
@@ -230,7 +221,7 @@
         info.className = 'test-info';
         info.innerHTML = `
           <div style="font-weight:600; font-size:15px;">${test.title}</div>
-          <div class="test-meta">Питань: ${test.questions.length} | Створено: ${test.createdAt}</div>
+          <div class="test-meta">Питань: ${test.questions.length} | Макс. бал: ${test.maxScore || 100} | Створено: ${test.createdAt}</div>
           <div class="link-box">
             <span class="link-text">${fullUrl}</span>
           </div>
@@ -304,7 +295,11 @@
       if (reason === 'Втрата фокусу' && now - state.activeAttempt.lastBlurTime < 300) return;
       if (reason === 'Втрата фокусу' || reason === 'Перемикання вкладки') state.activeAttempt.lastBlurTime = now;
 
-      state.activeAttempt.violations.push({ reason, timestamp: formatTimestamp() });
+      state.activeAttempt.violations.push({ 
+        reason, 
+        timestamp: formatTimestamp(),
+        questionNumber: state.activeAttempt.currentQuestionNumber
+      });
     }
 
     function handleMonitorKeydown(e) {
@@ -480,7 +475,7 @@
         state.activeAttempt.currentQuestionIndex++;
         state.activeAttempt.currentQuestionNumber = state.activeAttempt.currentQuestionIndex + 1;
         state.activeAttempt.currentQuestionText = test.questions[state.activeAttempt.currentQuestionIndex].text;
-        state.activeAttempt.lastAction = `Перейшов до питання №${state.activeAttempt.currentQuestionNumber}`;
+        state.activeAttempt.lastAction = `Перейшов до питання ${state.activeAttempt.currentQuestionNumber}`;
         syncLiveSession();
         renderSingleQuestion(state.activeAttempt.currentQuestionIndex);
         updateQuizNavigation();
@@ -507,12 +502,13 @@
       });
 
       const total = test.questions.length;
-      const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const maxScore = test.maxScore || 100;
+      const score = Math.round((correctCount / total) * maxScore);
 
       const result = {
         id: generateId(10), testId: test.id, testTitle: test.title,
         studentName: `${state.activeAttempt.studentName} ${state.activeAttempt.studentSurname}`,
-        score: correctCount, total, percentage,
+        score: score, total: maxScore,
         startedAt: state.activeAttempt.startedAt, finishedAt: formatDateTime(),
         violations: state.activeAttempt.violations,
         keyLogs: state.activeAttempt.keyLogs,
@@ -529,7 +525,7 @@
       document.getElementById('studentSummaryCard').style.display = 'block';
       
       document.getElementById('summaryStudentName').textContent = `${result.studentName}`;
-      document.getElementById('summaryScore').textContent = `${correctCount}/${total}`;
+      document.getElementById('summaryScore').textContent = `${result.score}/${result.total}`;
     }
 
     function checkDirectTestUrl() {
