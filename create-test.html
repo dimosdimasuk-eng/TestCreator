@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Створення тесту</title>
+    <title>Список тестів</title>
     <style>
         * {
             margin: 0;
@@ -52,58 +52,60 @@
             margin: 0 auto;
         }
         
-        .form-container {
+        .test-list {
             background-color: white;
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         
-        .form-group {
-            margin-bottom: 20px;
+        .test-item {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
+        .test-info h3 {
+            margin-bottom: 10px;
             color: #2c3e50;
         }
         
-        .form-group input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
+        .test-info p {
+            color: #666;
+            font-size: 14px;
         }
         
-        .btn {
+        .start-test-btn {
+            display: inline-block;
             padding: 12px 24px;
-            border: none;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
             border-radius: 6px;
+            border: none;
             cursor: pointer;
             font-size: 16px;
-            margin-right: 10px;
             transition: background-color 0.3s;
         }
         
-        .btn-primary {
-            background-color: #3498db;
-            color: white;
-        }
-        
-        .btn-primary:hover {
+        .start-test-btn:hover {
             background-color: #2980b9;
         }
         
-        .btn-success {
-            background-color: #27ae60;
-            color: white;
+        .student-input {
+            margin-top: 15px;
         }
         
-        .btn-success:hover {
-            background-color: #229954;
+        .student-input input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 300px;
+            font-size: 14px;
         }
     </style>
 </head>
@@ -118,31 +120,30 @@
             </div>
         </div>
         
-        <div class="form-container">
-            <h2>Новий тест</h2>
+        <div class="test-list">
+            <h2>Список тестів</h2>
             
-            <div class="form-group">
-                <label for="testName">Назва тесту</label>
-                <input type="text" id="testName" placeholder="Введіть назву тесту">
+            <div class="test-item">
+                <div class="test-info">
+                    <h3>Тест</h3>
+                    <p>Після натискання кнопки «Розпочати тестування» тест відкриється у повноекранному режимі.</p>
+                    <div class="student-input">
+                        <input type="text" placeholder="Ім'я та прізвище учня" id="studentName">
+                    </div>
+                </div>
+                <a href="#" class="start-test-btn" onclick="startTest()">Розпочати тестування</a>
             </div>
-            
-            <button class="btn btn-primary" onclick="addQuestion()">Додати питання</button>
-            <button class="btn btn-success" onclick="saveTest()">Зберегти тест та згенерувати посилання</button>
         </div>
     </div>
     
     <script>
-        function addQuestion() {
-            alert('Функція додавання питання');
-        }
-        
-        function saveTest() {
-            const testName = document.getElementById('testName').value;
-            if (!testName.trim()) {
-                alert('Будь ласка, введіть назву тесту');
+        function startTest() {
+            const studentName = document.getElementById('studentName').value;
+            if (!studentName.trim()) {
+                alert('Будь ласка, введіть ім\'я та прізвище учня');
                 return;
             }
-            alert('Тест збережено!');
+            window.location.href = 'test-taking.html?student=' + encodeURIComponent(studentName);
         }
     </script>
 </body>
