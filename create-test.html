@@ -1,149 +1,432 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Створення тесту</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            padding: 20px;
-        }
-        
-        .header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-radius: 8px;
-        }
-        
-        .header h1 {
-            margin-bottom: 15px;
-        }
-        
-        .nav {
-            display: flex;
-            gap: 15px;
-        }
-        
-        .nav a {
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            background-color: rgba(255,255,255,0.2);
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
-        
-        .nav a:hover {
-            background-color: rgba(255,255,255,0.3);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .form-container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        
-        .form-group input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-right: 10px;
-            transition: background-color 0.3s;
-        }
-        
-        .btn-primary {
-            background-color: #3498db;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-        
-        .btn-success {
-            background-color: #27ae60;
-            color: white;
-        }
-        
-        .btn-success:hover {
-            background-color: #229954;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Створення тесту</title>
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-alt: #eef2ec;
+      --border: #cfd8cc;
+      --text: #1c241b;
+      --text-muted: #556353;
+      --accent: #2c6e3f;
+      --accent-hover: #215430;
+      --accent-text: #ffffff;
+      --danger: #b42318;
+      --warning-bg: #fef3f2;
+      --warning-border: #fecdca;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { font-size: 18px; font-weight: 700; }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:hover { background-color: var(--surface-alt); }
+
+    button.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    button.primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.danger { color: var(--danger); }
+
+    button.danger:hover {
+      background-color: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .card-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title { font-size: 17px; font-weight: 600; }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .question-builder-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-top-row {
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--surface);
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .option-row input[type="checkbox"],
+    .option-row input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .option-row input[type="text"] {
+      border: none;
+      padding: 4px 6px;
+    }
+
+    .option-row input[type="text"]:focus { outline: 1px solid var(--accent); }
+
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 768px) {
+      .question-top-row { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Конструктор тестів</h1>
-            <div class="nav">
-                <a href="create-test.html">Конструктор</a>
-                <a href="cnusok-testiv.html">Список тестів</a>
-                <a href="rezyltatu-testu.html">Результати тесту</a>
-            </div>
-        </div>
-        
-        <div class="form-container">
-            <h2>Новий тест</h2>
-            
-            <div class="form-group">
-                <label for="testName">Назва тесту</label>
-                <input type="text" id="testName" placeholder="Введіть назву тесту">
-            </div>
-            
-            <button class="btn btn-primary" onclick="addQuestion()">Додати питання</button>
-            <button class="btn btn-success" onclick="saveTest()">Зберегти тест та згенерувати посилання</button>
-        </div>
+  <header class="topbar">
+    <div class="brand">Конструктор тестів</div>
+    <nav class="nav-links">
+      <a href="create-test.html" class="nav-link active">Конструктор</a>
+      <a href="cnusok-testiv.html" class="nav-link">Список тестів</a>
+      <a href="rezyltatu-testu.html" class="nav-link">Результати тесту</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="card-title">Новий тест</h1>
+      </div>
+      <div class="form-group">
+        <label for="testTitleInput">Назва тесту</label>
+        <input type="text" id="testTitleInput" placeholder="Введіть назву тесту">
+      </div>
+      <div id="questionsBuilderContainer"></div>
+      <div class="actions-row">
+        <button type="button" id="addQuestionBtn">Додати питання</button>
+        <button type="button" class="primary" id="saveTestBtn">Зберегти тест та згенерувати посилання</button>
+      </div>
     </div>
-    
-    <script>
-        function addQuestion() {
-            alert('Функція додавання питання');
-        }
-        
-        function saveTest() {
-            const testName = document.getElementById('testName').value;
-            if (!testName.trim()) {
-                alert('Будь ласка, введіть назву тесту');
-                return;
+  </main>
+
+  <script>
+    const STORAGE_KEYS = { TESTS: 'tc_tests_v5' };
+    const state = { tests: [], builderQuestions: [] };
+
+    function generateId(length = 16) {
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      let result = '';
+      for (let i = 0; i < length; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+      return result;
+    }
+
+    function formatDateTime(date = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    }
+
+    function loadTests() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.TESTS);
+        state.tests = raw ? JSON.parse(raw) : [];
+      } catch (e) { state.tests = []; }
+    }
+
+    function saveTests() {
+      localStorage.setItem(STORAGE_KEYS.TESTS, JSON.stringify(state.tests));
+    }
+
+    function createEmptyQuestion() {
+      return {
+        id: generateId(8),
+        text: '',
+        type: 'single',
+        options: [
+          { id: generateId(6), text: '', isCorrect: true },
+          { id: generateId(6), text: '', isCorrect: false }
+        ]
+      };
+    }
+
+    function resetBuilder() {
+      document.getElementById('testTitleInput').value = '';
+      state.builderQuestions = [createEmptyQuestion()];
+      renderBuilderQuestions();
+    }
+
+    function renderBuilderQuestions() {
+      const container = document.getElementById('questionsBuilderContainer');
+      container.innerHTML = '';
+
+      state.builderQuestions.forEach((question, qIndex) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-builder-card';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'question-top-row';
+
+        const textGroup = document.createElement('div');
+        const textLabel = document.createElement('label');
+        textLabel.textContent = `Питання ${qIndex + 1}`;
+        const textInput = document.createElement('input');
+        textInput.type = 'text';
+        textInput.placeholder = 'Текст питання';
+        textInput.value = question.text;
+        textInput.addEventListener('input', (e) => { question.text = e.target.value; });
+        textGroup.appendChild(textLabel);
+        textGroup.appendChild(textInput);
+
+        const typeGroup = document.createElement('div');
+        const typeLabel = document.createElement('label');
+        typeLabel.textContent = 'Тип відповіді';
+        const typeSelect = document.createElement('select');
+        const optSingle = document.createElement('option');
+        optSingle.value = 'single'; optSingle.textContent = 'Один правильний варіант';
+        const optMultiple = document.createElement('option');
+        optMultiple.value = 'multiple'; optMultiple.textContent = 'Кілька правильних варіантів';
+        typeSelect.appendChild(optSingle);
+        typeSelect.appendChild(optMultiple);
+        typeSelect.value = question.type;
+        typeSelect.addEventListener('change', (e) => {
+          question.type = e.target.value;
+          if (question.type === 'single') {
+            let foundFirst = false;
+            question.options.forEach((opt) => {
+              if (opt.isCorrect && !foundFirst) foundFirst = true;
+              else opt.isCorrect = false;
+            });
+          }
+          renderBuilderQuestions();
+        });
+        typeGroup.appendChild(typeLabel);
+        typeGroup.appendChild(typeSelect);
+
+        const removeQBtn = document.createElement('button');
+        removeQBtn.type = 'button';
+        removeQBtn.className = 'danger';
+        removeQBtn.textContent = 'Видалити питання';
+        removeQBtn.disabled = state.builderQuestions.length <= 1;
+        removeQBtn.addEventListener('click', () => {
+          state.builderQuestions.splice(qIndex, 1);
+          renderBuilderQuestions();
+        });
+
+        topRow.appendChild(textGroup);
+        topRow.appendChild(typeGroup);
+        topRow.appendChild(removeQBtn);
+        qCard.appendChild(topRow);
+
+        const optionsLabel = document.createElement('label');
+        optionsLabel.textContent = 'Варіанти відповідей (позначте правильні)';
+        qCard.appendChild(optionsLabel);
+
+        const optionsList = document.createElement('div');
+        optionsList.className = 'options-list';
+
+        question.options.forEach((option, optIndex) => {
+          const optRow = document.createElement('div');
+          optRow.className = 'option-row';
+
+          const marker = document.createElement('input');
+          marker.type = question.type === 'single' ? 'radio' : 'checkbox';
+          marker.name = `correct_${question.id}`;
+          marker.checked = option.isCorrect;
+          marker.addEventListener('change', () => {
+            if (question.type === 'single') {
+              question.options.forEach((o) => { o.isCorrect = o.id === option.id; });
+            } else {
+              option.isCorrect = marker.checked;
             }
-            alert('Тест збережено!');
-        }
-    </script>
+          });
+
+          const optInput = document.createElement('input');
+          optInput.type = 'text';
+          optInput.placeholder = `Варіант ${optIndex + 1}`;
+          optInput.value = option.text;
+          optInput.addEventListener('input', (e) => { option.text = e.target.value; });
+
+          const removeOptBtn = document.createElement('button');
+          removeOptBtn.type = 'button';
+          removeOptBtn.className = 'danger';
+          removeOptBtn.textContent = 'Видалити';
+          removeOptBtn.disabled = question.options.length <= 2;
+          removeOptBtn.addEventListener('click', () => {
+            question.options.splice(optIndex, 1);
+            renderBuilderQuestions();
+          });
+
+          optRow.appendChild(marker);
+          optRow.appendChild(optInput);
+          optRow.appendChild(removeOptBtn);
+          optionsList.appendChild(optRow);
+        });
+
+        qCard.appendChild(optionsList);
+
+        const addOptBtn = document.createElement('button');
+        addOptBtn.type = 'button';
+        addOptBtn.textContent = 'Додати варіант';
+        addOptBtn.addEventListener('click', () => {
+          question.options.push({ id: generateId(6), text: '', isCorrect: false });
+          renderBuilderQuestions();
+        });
+
+        qCard.appendChild(addOptBtn);
+        container.appendChild(qCard);
+      });
+    }
+
+    function handleSaveTest() {
+      const title = document.getElementById('testTitleInput').value.trim();
+      if (!title) { alert('Введіть назву тесту.'); return; }
+
+      for (let i = 0; i < state.builderQuestions.length; i++) {
+        const q = state.builderQuestions[i];
+        if (!q.text.trim()) { alert(`Заповніть текст питання №${i + 1}.`); return; }
+        const filledOptions = q.options.filter((o) => o.text.trim() !== '');
+        if (filledOptions.length < 2) { alert(`У питанні №${i + 1} має бути щонайменше два заповнені варіанти відповіді.`); return; }
+        if (!filledOptions.some((o) => o.isCorrect)) { alert(`Позначте хоча б один правильний варіант у питанні №${i + 1}.`); return; }
+      }
+
+      const cleanQuestions = state.builderQuestions.map((q) => ({
+        id: q.id,
+        text: q.text.trim(),
+        type: q.type,
+        options: q.options.filter((o) => o.text.trim() !== '').map((o) => ({
+          id: o.id, text: o.text.trim(), isCorrect: Boolean(o.isCorrect)
+        }))
+      }));
+
+      const newTest = { id: generateId(10), slug: generateId(16), title, createdAt: formatDateTime(), questions: cleanQuestions };
+
+      state.tests.unshift(newTest);
+      saveTests();
+      resetBuilder();
+      window.location.href = 'cnusok-testiv.html';
+    }
+
+    loadTests();
+    resetBuilder();
+
+    document.getElementById('addQuestionBtn').addEventListener('click', () => {
+      state.builderQuestions.push(createEmptyQuestion());
+      renderBuilderQuestions();
+    });
+
+    document.getElementById('saveTestBtn').addEventListener('click', handleSaveTest);
+  </script>
 </body>
 </html>
